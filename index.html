@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Energies d'Alsace — Électricité, Rénovation & Dépannage à Bischwiller</title>
-  <meta name="description" content="Électricité, VMC, travaux de rénovation, plâtrerie et sanitaire à Bischwiller. Dépannage 7j/7 24h/24. Devis gratuit." />
+  <title>MTS26 — Électricité générale & Climatisation à Valence</title>
+  <meta name="description" content="Électricien à Valence : installation, mise aux normes, dépannage et bornes IRVE. Climatisation et pompes à chaleur. Certifié RGE, note Google 5/5. Devis gratuit sous 24h." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet" />
@@ -13,8 +13,12 @@
     tailwind.config = {
       theme: {
         extend: {
-          fontFamily: { sans: ['Inter', 'ui-sans-serif', 'system-ui'] },
-          letterSpacing: { tight: '-0.02em' },
+          fontFamily: {
+            sans: ['Inter', 'ui-sans-serif', 'system-ui'],
+          },
+          letterSpacing: {
+            tight: '-0.02em',
+          },
         },
       },
     }
@@ -24,55 +28,76 @@
     html { scroll-behavior: smooth; }
     body { font-family: 'Inter', sans-serif; letter-spacing: -0.02em; }
 
+    /* Nav underline hover */
     .nav-link { position: relative; }
     .nav-link::after {
       content: '';
       position: absolute;
       bottom: -2px; left: 0; right: 0;
-      height: 1px; background: #000;
-      transform: scaleX(0); transform-origin: left;
+      height: 1px;
+      background: #000;
+      transform: scaleX(0);
+      transform-origin: left;
       transition: transform 0.25s ease;
     }
     .nav-link:hover::after { transform: scaleX(1); }
 
+    /* Input bottom-border only */
     .input-underline {
-      background: transparent; border: none;
-      border-bottom: 1px solid #d1d5db; border-radius: 0;
-      outline: none; transition: border-color 0.2s ease;
-      width: 100%; padding: 0.625rem 0;
-      font-family: 'Inter', sans-serif; letter-spacing: -0.02em;
-      font-size: 0.9375rem; color: #000;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid #d1d5db;
+      border-radius: 0;
+      outline: none;
+      transition: border-color 0.2s ease;
+      width: 100%;
+      padding: 0.625rem 0;
+      font-family: 'Inter', sans-serif;
+      letter-spacing: -0.02em;
+      font-size: 0.9375rem;
+      color: #000;
     }
     .input-underline::placeholder { color: #9ca3af; }
     .input-underline:focus { border-bottom-color: #000; }
+
+    /* Textarea variant */
     textarea.input-underline { resize: none; }
 
+    /* Star rating */
     .star { color: #f59e0b; }
 
+    /* WhatsApp float */
     @keyframes pulse-soft {
       0%, 100% { box-shadow: 0 0 0 0 rgba(37,211,102,0.35); }
       50%       { box-shadow: 0 0 0 10px rgba(37,211,102,0); }
     }
     .whatsapp-btn { animation: pulse-soft 2.4s ease-in-out infinite; }
 
+    /* Section divider */
     .section-divider { border-top: 1px solid #e5e7eb; }
 
-    .service-card { transition: box-shadow 0.25s ease, transform 0.25s ease; }
+    /* Service card hover */
+    .service-card {
+      transition: box-shadow 0.25s ease, transform 0.25s ease;
+    }
     .service-card:hover {
       transform: translateY(-3px);
       box-shadow: 0 8px 30px rgba(0,0,0,0.07);
     }
 
-    .review-card { box-shadow: 0 2px 16px rgba(0,0,0,0.06); }
+    /* Review card */
+    .review-card {
+      box-shadow: 0 2px 16px rgba(0,0,0,0.06);
+    }
 
+    /* CTA button */
     .btn-primary {
-      background: #000; color: #fff;
+      background: #000;
+      color: #fff;
       transition: background 0.2s ease, transform 0.15s ease;
     }
     .btn-primary:hover { background: #1a1a1a; transform: translateY(-1px); }
     .btn-primary:active { transform: translateY(0); }
-
-    .urgence-card { background: #000; color: #fff; }
   </style>
 </head>
 <body class="bg-white text-black">
@@ -82,24 +107,26 @@
     <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
       <!-- Logo -->
       <a href="#" class="flex items-center gap-2.5">
+        <!-- Drapeau français SVG -->
         <svg viewBox="0 0 30 20" class="w-6 h-4 rounded-sm flex-shrink-0" xmlns="http://www.w3.org/2000/svg">
           <rect width="10" height="20" fill="#002395"/>
           <rect x="10" width="10" height="20" fill="#fff"/>
           <rect x="20" width="10" height="20" fill="#ED2939"/>
         </svg>
-        <span class="text-xl font-extrabold tracking-tight leading-none">ENERGIES D'ALSACE</span>
-        <span class="hidden lg:block text-xs font-medium text-gray-400 uppercase tracking-widest pt-px">Électricité · Rénovation · Bischwiller</span>
+        <span class="text-xl font-extrabold tracking-tight leading-none">MTS26</span>
+        <span class="hidden sm:block text-xs font-medium text-gray-400 uppercase tracking-widest pt-px">Électricité · Climatisation · Valence</span>
       </a>
 
       <!-- Nav links (desktop) -->
       <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-600">
-        <a href="#services" class="nav-link hover:text-black transition-colors">Services</a>
+        <a href="#services" class="nav-link hover:text-black transition-colors">Électricité</a>
+        <a href="#climatisation" class="nav-link hover:text-black transition-colors">Climatisation</a>
         <a href="#avis" class="nav-link hover:text-black transition-colors">Avis clients</a>
         <a href="#contact" class="nav-link hover:text-black transition-colors">Contact</a>
       </nav>
 
       <!-- CTA -->
-      <a href="tel:0614296528"
+      <a href="tel:0769651779"
          class="btn-primary inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-sm font-semibold">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round"
@@ -113,57 +140,74 @@
   <!-- ===== HERO ===== -->
   <main>
     <section class="pt-32 pb-24 md:pt-44 md:pb-36 px-6">
-      <div class="max-w-4xl mx-auto">
+      <div class="max-w-6xl mx-auto">
+        <!-- Two-column layout: text left, image right -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
 
-        <!-- Badge urgence -->
-        <div class="inline-flex items-center gap-2 border border-gray-200 rounded-full px-4 py-1.5 mb-10 text-xs font-semibold uppercase tracking-widest text-gray-500">
-          <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 inline-block"></span>
-          Dépannage 7j/7 · 24h/24 · Bischwiller & alentours
-        </div>
+          <!-- Left: text content -->
+          <div>
+            <!-- Badge -->
+            <div class="inline-flex items-center gap-2 border border-gray-200 rounded-full px-4 py-1.5 mb-10 text-xs font-semibold uppercase tracking-widest text-gray-500">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 inline-block"></span>
+              Disponible · Valence & alentours
+            </div>
 
-        <h1 class="font-extrabold tracking-tight leading-[1.0] mb-8">
-          <span class="block text-4xl sm:text-5xl md:text-6xl">ÉLECTRICITÉ &<br/>RÉNOVATION</span>
-          <span class="block text-xl sm:text-2xl md:text-3xl text-gray-400 mt-3">VMC · Plâtrerie · Sanitaire · Dépannage</span>
-        </h1>
+            <h1 class="font-extrabold tracking-tight leading-[1.0] mb-8">
+              <span class="block text-4xl sm:text-5xl md:text-6xl">ÉLECTRICITÉ GÉNÉRALE</span>
+              <span class="block text-2xl sm:text-3xl md:text-4xl text-gray-400 mt-3">Installation · Mise aux normes · Dépannage</span>
+            </h1>
 
-        <p class="text-lg md:text-xl text-gray-500 font-normal max-w-2xl leading-relaxed mb-12">
-          Artisan de confiance à <strong class="text-black font-semibold">Bischwiller</strong>.
-          Tous travaux d'électricité, rénovation complète, plâtrerie et sanitaire —
-          avec <strong class="text-black font-semibold">devis gratuit</strong> et
-          <strong class="text-black font-semibold">respect des délais</strong> garanti.
-        </p>
+            <p class="text-lg md:text-xl text-gray-500 font-normal leading-relaxed mb-12">
+              Électricien à <strong class="text-black font-semibold">Valence</strong>, certifié
+              <strong class="text-black font-semibold">RGE</strong>.
+              Plus de <strong class="text-black font-semibold">100 chantiers</strong> réalisés avec soin —
+              électricité générale, bornes IRVE et <strong class="text-black font-semibold">climatisation</strong>.
+            </p>
 
-        <div class="flex flex-col sm:flex-row gap-4">
-          <a href="tel:0614296528"
-             class="btn-primary inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full text-base font-semibold">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round"
-                d="M3 5a2 2 0 012-2h2.28a2 2 0 011.897 1.368l.878 2.632a2 2 0 01-.45 2.109L8 11c1.137 2.274 3.726 4.863 6 6l1.89-1.605a2 2 0 012.11-.45l2.632.878A2 2 0 0122 17.72V20a2 2 0 01-2 2h-1C9.163 22 2 14.837 2 6V5z"/>
-            </svg>
-            06 14 29 65 28
-          </a>
-          <a href="#contact"
-             class="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full border border-gray-200 text-base font-semibold text-gray-700 hover:border-black hover:text-black transition-colors">
-            Demander un devis gratuit
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
-            </svg>
-          </a>
+            <div class="flex flex-col sm:flex-row gap-4">
+              <a href="tel:0769651779"
+                 class="btn-primary inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full text-base font-semibold">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M3 5a2 2 0 012-2h2.28a2 2 0 011.897 1.368l.878 2.632a2 2 0 01-.45 2.109L8 11c1.137 2.274 3.726 4.863 6 6l1.89-1.605a2 2 0 012.11-.45l2.632.878A2 2 0 0122 17.72V20a2 2 0 01-2 2h-1C9.163 22 2 14.837 2 6V5z"/>
+                </svg>
+                07 69 65 17 79
+              </a>
+              <a href="#contact"
+                 class="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full border border-gray-200 text-base font-semibold text-gray-700 hover:border-black hover:text-black transition-colors">
+                Demander un devis gratuit
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right: hero image (format carré) -->
+          <div class="flex items-center justify-center lg:justify-end">
+            <img
+              src="ChatGPT%20Image%2015%20mai%202026%2C%2015_52_44.png"
+              alt="Technicien MTS26 en intervention à Valence"
+              class="w-full max-w-[420px] aspect-square rounded-3xl object-cover"
+              style="object-position: center 20%; box-shadow: 0 25px 60px rgba(0,0,0,0.15), 0 8px 20px rgba(0,0,0,0.08);"
+            />
+          </div>
+
         </div>
 
         <!-- Stats -->
         <div class="mt-20 grid grid-cols-3 gap-0 border border-gray-100 rounded-2xl overflow-hidden">
           <div class="px-6 py-6 md:px-8 md:py-8 border-r border-gray-100">
-            <p class="text-3xl md:text-4xl font-extrabold tracking-tight">7/7</p>
-            <p class="text-sm text-gray-500 mt-1 font-medium">Dépannage 24h/24</p>
+            <p class="text-3xl md:text-4xl font-extrabold tracking-tight">100+</p>
+            <p class="text-sm text-gray-500 mt-1 font-medium">Chantiers réalisés</p>
           </div>
           <div class="px-6 py-6 md:px-8 md:py-8 border-r border-gray-100">
-            <p class="text-3xl md:text-4xl font-extrabold tracking-tight">100%</p>
-            <p class="text-sm text-gray-500 mt-1 font-medium">Devis gratuit</p>
+            <p class="text-3xl md:text-4xl font-extrabold tracking-tight">RGE</p>
+            <p class="text-sm text-gray-500 mt-1 font-medium">Certifié Qualibois</p>
           </div>
           <div class="px-6 py-6 md:px-8 md:py-8">
-            <p class="text-3xl md:text-4xl font-extrabold tracking-tight">✓</p>
-            <p class="text-sm text-gray-500 mt-1 font-medium">Respect des délais</p>
+            <p class="text-3xl md:text-4xl font-extrabold tracking-tight">24h</p>
+            <p class="text-sm text-gray-500 mt-1 font-medium">Devis sous 24 heures</p>
           </div>
         </div>
       </div>
@@ -172,30 +216,27 @@
     <!-- ===== BANDEAU CONFIANCE ===== -->
     <div class="section-divider">
       <div class="max-w-6xl mx-auto px-6 py-6 flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-10">
+        <!-- Google logo + note -->
         <div class="flex items-center gap-3">
-          <div class="w-8 h-8 rounded-full bg-black flex items-center justify-center flex-shrink-0">
-            <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z"/>
-            </svg>
-          </div>
-          <div>
-            <p class="text-sm font-bold">Dépannage 7j/7 · 24h/24</p>
-            <p class="text-xs text-gray-400">Intervention rapide garantie</p>
+          <svg viewBox="0 0 48 48" class="w-7 h-7 flex-shrink-0" xmlns="http://www.w3.org/2000/svg">
+            <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+            <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+            <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
+            <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.18 1.48-4.97 2.36-8.16 2.36-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+          </svg>
+          <div class="flex flex-col">
+            <div class="flex items-center gap-1">
+              <span class="star text-lg">★★★★★</span>
+            </div>
+            <span class="text-xs text-gray-500 font-medium">Note Google</span>
           </div>
         </div>
 
         <div class="hidden sm:block w-px h-8 bg-gray-200"></div>
 
-        <div class="flex items-center gap-3">
-          <div class="w-8 h-8 rounded-full bg-black flex items-center justify-center flex-shrink-0">
-            <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
-            </svg>
-          </div>
-          <div>
-            <p class="text-sm font-bold">Devis gratuit</p>
-            <p class="text-xs text-gray-400">Réponse sous 24 heures</p>
-          </div>
+        <div class="text-center sm:text-left">
+          <p class="text-2xl font-extrabold tracking-tight">5 / 5</p>
+          <p class="text-xs text-gray-500 font-medium">Avis vérifiés Google</p>
         </div>
 
         <div class="hidden sm:block w-px h-8 bg-gray-200"></div>
@@ -204,7 +245,7 @@
           <svg class="w-4 h-4 text-emerald-500" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
           </svg>
-          Artisan local · Bischwiller, 67240
+          Entreprise locale de confiance
         </div>
       </div>
     </div>
@@ -213,106 +254,207 @@
     <section id="services" class="section-divider py-24 md:py-32 px-6">
       <div class="max-w-6xl mx-auto">
         <div class="mb-16">
-          <p class="text-xs font-semibold uppercase tracking-widest text-gray-400 mb-4">Nos prestations</p>
+          <p class="text-xs font-semibold uppercase tracking-widest text-gray-400 mb-4">Notre cœur de métier · Électricité</p>
           <h2 class="text-3xl md:text-4xl font-extrabold tracking-tight">Ce que nous faisons,<br />nous le faisons bien.</h2>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-
-          <!-- Service 1 — Électricité & VMC (carte noire) -->
-          <div class="urgence-card service-card rounded-2xl p-8">
+          <div class="service-card bg-black text-white rounded-2xl p-8">
             <div class="mb-8">
-              <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" stroke-width="1.25" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z"/>
+              <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.25" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
               </svg>
             </div>
-            <div class="inline-flex items-center gap-1.5 bg-white/10 rounded-full px-3 py-1 text-xs font-semibold text-white mb-4 uppercase tracking-widest">
-              Dépannage 7j/7
-            </div>
-            <h3 class="text-xl font-bold tracking-tight mb-3 text-white">Électricité & VMC</h3>
-            <p class="text-gray-300 text-sm leading-relaxed">
-              Installations électriques neuves, mises aux normes, tableau électrique, dépannage rapide.
-              Pose et entretien de VMC pour un air sain dans votre logement.
+            <h3 class="text-xl font-bold tracking-tight mb-3">Installation électrique</h3>
+            <p class="text-gray-400 text-sm leading-relaxed">
+              Travaux d'électricité générale en neuf comme en rénovation. Création de circuits, prises, éclairage intérieur et extérieur — une installation propre et sécurisée.
             </p>
-            <div class="mt-8 pt-6 border-t" style="border-color:#333;">
-              <ul class="space-y-2 text-sm" style="color:#d1d5db;">
-                <li class="flex items-center gap-2"><span class="w-1 h-1 bg-white rounded-full"></span>Tableau & mise aux normes</li>
-                <li class="flex items-center gap-2"><span class="w-1 h-1 bg-white rounded-full"></span>Dépannage 24h/24</li>
-                <li class="flex items-center gap-2"><span class="w-1 h-1 bg-white rounded-full"></span>Pose & entretien VMC</li>
+            <div class="mt-8 pt-6 border-t border-white/10">
+              <ul class="space-y-2 text-sm text-gray-400">
+                <li class="flex items-center gap-2">
+                  <span class="w-1 h-1 bg-white rounded-full"></span>Rénovation complète
+                </li>
+                <li class="flex items-center gap-2">
+                  <span class="w-1 h-1 bg-white rounded-full"></span>Création de circuits dédiés
+                </li>
+                <li class="flex items-center gap-2">
+                  <span class="w-1 h-1 bg-white rounded-full"></span>Éclairage intérieur & extérieur
+                </li>
               </ul>
             </div>
           </div>
 
-          <!-- Service 2 — Travaux de rénovation -->
           <div class="service-card border border-gray-100 rounded-2xl p-8">
             <div class="mb-8">
               <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.25" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round"
-                  d="M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25"/>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 5a1 1 0 011-1h14a1 1 0 011 1v14a1 1 0 01-1 1H5a1 1 0 01-1-1V5zm4 3v3m4-3v3m4-3v3M8 15h8"/>
               </svg>
             </div>
-            <h3 class="text-xl font-bold tracking-tight mb-3">Travaux de rénovation</h3>
+            <h3 class="text-xl font-bold tracking-tight mb-3">Mise aux normes</h3>
             <p class="text-gray-500 text-sm leading-relaxed">
-              Réfection complète de cuisine, salle de bain et pièces à vivre.
-              Rénovation partielle ou totale, avec un résultat soigné et dans les délais convenus.
+              Remplacement et mise en conformité de votre tableau électrique selon la norme NF C 15-100. Diagnostic complet et sécurisation de votre installation.
             </p>
             <div class="mt-8 pt-6 border-t border-gray-100">
               <ul class="space-y-2 text-sm text-gray-500">
-                <li class="flex items-center gap-2"><span class="w-1 h-1 bg-black rounded-full"></span>Réfection cuisine & salle de bain</li>
-                <li class="flex items-center gap-2"><span class="w-1 h-1 bg-black rounded-full"></span>Rénovation complète</li>
-                <li class="flex items-center gap-2"><span class="w-1 h-1 bg-black rounded-full"></span>Respect des délais garanti</li>
+                <li class="flex items-center gap-2">
+                  <span class="w-1 h-1 bg-black rounded-full"></span>Tableau électrique
+                </li>
+                <li class="flex items-center gap-2">
+                  <span class="w-1 h-1 bg-black rounded-full"></span>Conformité NF C 15-100
+                </li>
+                <li class="flex items-center gap-2">
+                  <span class="w-1 h-1 bg-black rounded-full"></span>Mise à la terre & différentiels
+                </li>
               </ul>
             </div>
           </div>
 
-          <!-- Service 3 — Plâtrerie & Sanitaire -->
           <div class="service-card border border-gray-100 rounded-2xl p-8">
             <div class="mb-8">
               <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.25" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round"
-                  d="M11.42 15.17L17.25 21A2.652 2.652 0 0021 17.25l-5.877-5.877M11.42 15.17l2.496-3.03c.317-.384.74-.626 1.208-.766M11.42 15.17l-4.655 5.653a2.548 2.548 0 11-3.586-3.586l6.837-5.63m5.108-.233c.55-.164 1.163-.188 1.743-.14a4.5 4.5 0 004.486-6.336l-3.276 3.277a3.004 3.004 0 01-2.25-2.25l3.276-3.276a4.5 4.5 0 00-6.336 4.486c.091 1.076-.071 2.264-.904 2.95l-.102.085m-1.745 1.437L5.909 7.5H4.5L2.25 3.75l1.5-1.5L7.5 4.5v1.409l4.26 4.26m-1.745 1.437 1.745-1.437m6.615 8.206L15.75 15.75M4.867 19.125h.008v.008h-.008v-.008z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M11.42 15.17L17.25 21A2.652 2.652 0 0021 17.25l-5.877-5.877M11.42 15.17l2.496-3.03c.317-.384.74-.626 1.208-.766M11.42 15.17l-4.655 5.653a2.548 2.548 0 11-3.586-3.586l6.837-5.63m5.108-.233c.55-.164 1.163-.188 1.743-.14a4.5 4.5 0 004.486-6.336l-3.276 3.277a3.004 3.004 0 01-2.25-2.25l3.276-3.276a4.5 4.5 0 00-6.336 4.486c.091 1.076-.071 2.264-.904 2.95l-.102.085m-1.745 1.437L5.909 7.5H4.5L2.25 3.75l1.5-1.5L7.5 4.5v1.409l4.26 4.26m-1.745 1.437 1.745-1.437m6.615 8.206L15.75 15.75M4.867 19.125h.008v.008h-.008v-.008z"/>
               </svg>
             </div>
-            <h3 class="text-xl font-bold tracking-tight mb-3">Plâtrerie & Sanitaire</h3>
+            <h3 class="text-xl font-bold tracking-tight mb-3">Dépannage & IRVE</h3>
             <p class="text-gray-500 text-sm leading-relaxed">
-              Travaux de plâtrerie, cloisons, doublages et finitions.
-              Installation et dépannage sanitaire pour votre confort au quotidien.
+              Recherche de panne et réparation rapide. Installation de bornes de recharge pour véhicules électriques, à domicile ou en entreprise.
             </p>
             <div class="mt-8 pt-6 border-t border-gray-100">
               <ul class="space-y-2 text-sm text-gray-500">
-                <li class="flex items-center gap-2"><span class="w-1 h-1 bg-black rounded-full"></span>Cloisons & doublages</li>
-                <li class="flex items-center gap-2"><span class="w-1 h-1 bg-black rounded-full"></span>Enduits & finitions</li>
-                <li class="flex items-center gap-2"><span class="w-1 h-1 bg-black rounded-full"></span>Installation & dépannage sanitaire</li>
+                <li class="flex items-center gap-2">
+                  <span class="w-1 h-1 bg-black rounded-full"></span>Recherche de panne
+                </li>
+                <li class="flex items-center gap-2">
+                  <span class="w-1 h-1 bg-black rounded-full"></span>Remplacement de matériel
+                </li>
+                <li class="flex items-center gap-2">
+                  <span class="w-1 h-1 bg-black rounded-full"></span>Bornes de recharge IRVE
+                </li>
               </ul>
             </div>
           </div>
         </div>
 
-        <!-- Bandeau urgence -->
+        <!-- Certifications -->
         <div class="mt-10 border border-gray-100 rounded-2xl px-8 py-6 flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-10">
           <div class="flex items-center gap-3">
             <div class="w-10 h-10 rounded-full bg-black flex items-center justify-center flex-shrink-0">
               <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M14.857 17.082a23.848 23.848 0 005.454-1.31A8.967 8.967 0 0118 9.75v-.7V9A6 6 0 006 9v.75a8.967 8.967 0 01-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 01-5.714 0m5.714 0a3 3 0 11-5.714 0"/>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
               </svg>
             </div>
             <div>
-              <p class="font-bold text-sm">Urgence électrique ?</p>
-              <p class="text-xs text-gray-400">Disponible 7 jours sur 7, 24h sur 24</p>
+              <p class="font-bold text-sm">Certification RGE</p>
+              <p class="text-xs text-gray-400">Reconnu Garant de l'Environnement</p>
             </div>
           </div>
           <div class="hidden sm:block w-px h-8 bg-gray-200"></div>
           <p class="text-sm text-gray-500 leading-relaxed">
-            Panne électrique, court-circuit, disjoncteur qui saute ?
-            Appelez-nous directement au <strong class="text-black">06 14 29 65 28</strong> —
-            nous intervenons en urgence dans tout le secteur de Bischwiller et ses alentours.
+            Votre certification RGE vous ouvre droit aux
+            <strong class="text-black">aides MaPrimeRénov'</strong>, à
+            <strong class="text-black">l'éco-PTZ</strong> et aux primes CEE.
+            Nous vous accompagnons dans vos démarches.
           </p>
         </div>
       </div>
     </section>
 
+    <!-- ===== CLIMATISATION ===== -->
+    <section id="climatisation" class="section-divider py-24 md:py-32 px-6 bg-gray-50/50">
+      <div class="max-w-6xl mx-auto">
+        <div class="mb-16 flex flex-col md:flex-row md:items-end md:justify-between gap-6">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-widest text-gray-400 mb-4">Climatisation & pompe à chaleur</p>
+            <h2 class="text-3xl md:text-4xl font-extrabold tracking-tight">Le confort thermique,<br />toute l'année.</h2>
+          </div>
+          <p class="text-gray-500 text-sm leading-relaxed max-w-md">
+            En complément de l'électricité, nous installons et entretenons vos climatisations
+            et pompes à chaleur — raccordement électrique compris, par la même équipe.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="service-card bg-white border border-gray-100 rounded-2xl p-8">
+            <div class="mb-8">
+              <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.25" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 2v20m0-20l-3 3m3-3l3 3m-3 17l-3-3m3 3l3-3M3.34 7l17.32 10M3.34 7l4.1-1.1M3.34 7l1.1 4.1m16.22 5.9l-4.1 1.1m4.1-1.1l-1.1-4.1M3.34 17L20.66 7M3.34 17l1.1-4.1M3.34 17l4.1 1.1M20.66 7l-4.1-1.1M20.66 7l-1.1 4.1"/>
+              </svg>
+            </div>
+            <h3 class="text-xl font-bold tracking-tight mb-3">Installation</h3>
+            <p class="text-gray-500 text-sm leading-relaxed">
+              Pose de climatiseurs mono et multi-split, pompes à chaleur air/air et air/eau. Dimensionnement adapté à votre logement et mise en service complète.
+            </p>
+            <div class="mt-8 pt-6 border-t border-gray-100">
+              <ul class="space-y-2 text-sm text-gray-500">
+                <li class="flex items-center gap-2">
+                  <span class="w-1 h-1 bg-black rounded-full"></span>Split mural & console
+                </li>
+                <li class="flex items-center gap-2">
+                  <span class="w-1 h-1 bg-black rounded-full"></span>Pompe à chaleur PAC
+                </li>
+                <li class="flex items-center gap-2">
+                  <span class="w-1 h-1 bg-black rounded-full"></span>Marques Daikin, Mitsubishi, Atlantic
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="service-card bg-white border border-gray-100 rounded-2xl p-8">
+            <div class="mb-8">
+              <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.25" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M11 4a7 7 0 100 14 7 7 0 000-14zm0 0V2m0 16v2M4 11H2m18 0h-2M6.34 6.34L4.93 4.93m12.73 12.73l-1.41-1.41M6.34 17.66l-1.41 1.41m12.73-12.73l-1.41 1.41"/>
+                <circle cx="11" cy="11" r="2.5" stroke="currentColor" stroke-width="1.25"/>
+              </svg>
+            </div>
+            <h3 class="text-xl font-bold tracking-tight mb-3">Maintenance</h3>
+            <p class="text-gray-500 text-sm leading-relaxed">
+              Entretien annuel de vos systèmes pour garantir performance et longévité. Nettoyage des filtres, contrôle du circuit frigorifique, diagnostic électronique.
+            </p>
+            <div class="mt-8 pt-6 border-t border-gray-100">
+              <ul class="space-y-2 text-sm text-gray-500">
+                <li class="flex items-center gap-2">
+                  <span class="w-1 h-1 bg-black rounded-full"></span>Contrat d'entretien annuel
+                </li>
+                <li class="flex items-center gap-2">
+                  <span class="w-1 h-1 bg-black rounded-full"></span>Recharge de fluide frigorigène
+                </li>
+                <li class="flex items-center gap-2">
+                  <span class="w-1 h-1 bg-black rounded-full"></span>Contrôle de performance
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="service-card bg-white border border-gray-100 rounded-2xl p-8">
+            <div class="mb-8">
+              <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.25" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M11.42 15.17L17.25 21A2.652 2.652 0 0021 17.25l-5.877-5.877M11.42 15.17l2.496-3.03c.317-.384.74-.626 1.208-.766M11.42 15.17l-4.655 5.653a2.548 2.548 0 11-3.586-3.586l6.837-5.63m5.108-.233c.55-.164 1.163-.188 1.743-.14a4.5 4.5 0 004.486-6.336l-3.276 3.277a3.004 3.004 0 01-2.25-2.25l3.276-3.276a4.5 4.5 0 00-6.336 4.486c.091 1.076-.071 2.264-.904 2.95l-.102.085m-1.745 1.437L5.909 7.5H4.5L2.25 3.75l1.5-1.5L7.5 4.5v1.409l4.26 4.26m-1.745 1.437 1.745-1.437m6.615 8.206L15.75 15.75M4.867 19.125h.008v.008h-.008v-.008z"/>
+              </svg>
+            </div>
+            <h3 class="text-xl font-bold tracking-tight mb-3">Réparation</h3>
+            <p class="text-gray-500 text-sm leading-relaxed">
+              Diagnostic précis et réparation rapide de tous types de climatiseurs, pour retrouver un confort optimal le plus vite possible.
+            </p>
+            <div class="mt-8 pt-6 border-t border-gray-100">
+              <ul class="space-y-2 text-sm text-gray-500">
+                <li class="flex items-center gap-2">
+                  <span class="w-1 h-1 bg-black rounded-full"></span>Diagnostic toutes marques
+                </li>
+                <li class="flex items-center gap-2">
+                  <span class="w-1 h-1 bg-black rounded-full"></span>Remplacement de pièces
+                </li>
+                <li class="flex items-center gap-2">
+                  <span class="w-1 h-1 bg-black rounded-full"></span>Intervention rapide à Valence
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- ===== SOCIAL PROOF ===== -->
-    <section id="avis" class="section-divider py-24 md:py-32 px-6 bg-gray-50/50">
+    <section id="avis" class="section-divider py-24 md:py-32 px-6">
       <div class="max-w-6xl mx-auto">
         <div class="mb-16">
           <p class="text-xs font-semibold uppercase tracking-widest text-gray-400 mb-4">Ce que disent nos clients</p>
@@ -325,61 +467,68 @@
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <!-- Avis 1 -->
+          <!-- Avis 1 — Renaud OLIVER -->
           <div class="review-card bg-white rounded-2xl p-8 border border-gray-100">
             <div class="flex items-start justify-between mb-6">
               <div class="flex items-center gap-3">
                 <div class="w-10 h-10 rounded-full bg-black flex items-center justify-center text-white font-bold text-sm flex-shrink-0">
-                  MK
+                  RO
                 </div>
                 <div>
-                  <p class="font-bold text-sm tracking-tight">Marc K.</p>
+                  <p class="font-bold text-sm tracking-tight">Renaud OLIVER</p>
                   <p class="text-xs text-gray-400">Client vérifié Google</p>
                 </div>
               </div>
-              <span class="star text-base">★★★★★</span>
+              <div class="flex items-center gap-1">
+                <span class="star text-base">★★★★★</span>
+              </div>
             </div>
             <p class="text-gray-700 text-sm leading-relaxed">
-              "Intervention rapide suite à une panne électrique un dimanche soir.
-              Professionnel, efficace et tarif honnête. Le problème a été résolu en moins d'une heure.
-              Je recommande sans hésiter pour tout dépannage électrique !"
+              "Très satisfait de la prestation. Kaïs est intervenu rapidement,
+              le travail est propre et soigné. L'installation de la climatisation
+              s'est déroulée sans aucun souci. Je recommande vivement cette entreprise
+              pour son sérieux et sa compétence."
             </p>
             <div class="mt-6 pt-5 border-t border-gray-100 flex items-center gap-2 text-xs text-gray-400">
               <svg class="w-3.5 h-3.5 text-emerald-500" fill="currentColor" viewBox="0 0 20 20">
                 <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd"/>
               </svg>
-              Avis vérifié · Dépannage électrique
+              Avis vérifié · Installation climatisation
             </div>
           </div>
 
-          <!-- Avis 2 -->
+          <!-- Avis 2 — Paula Pereira -->
           <div class="review-card bg-white rounded-2xl p-8 border border-gray-100">
             <div class="flex items-start justify-between mb-6">
               <div class="flex items-center gap-3">
                 <div class="w-10 h-10 rounded-full bg-gray-900 flex items-center justify-center text-white font-bold text-sm flex-shrink-0">
-                  SB
+                  PP
                 </div>
                 <div>
-                  <p class="font-bold text-sm tracking-tight">Sophie B.</p>
+                  <p class="font-bold text-sm tracking-tight">Paula Pereira</p>
                   <p class="text-xs text-gray-400">Client vérifié Google</p>
                 </div>
               </div>
-              <span class="star text-base">★★★★★</span>
+              <div class="flex items-center gap-1">
+                <span class="star text-base">★★★★★</span>
+              </div>
             </div>
             <p class="text-gray-700 text-sm leading-relaxed">
-              "Rénovation complète de notre salle de bain : plâtrerie, électricité et sanitaire.
-              Travail impeccable, délais respectés à la lettre et très bon contact.
-              Notre salle de bain est méconnaissable — exactement ce qu'on voulait !"
+              "Excellent professionnel ! Ponctuel, efficace et très à l'écoute.
+              Il a installé notre climatisation en un temps record et tout fonctionne
+              parfaitement. Le rapport qualité-prix est vraiment excellent.
+              N'hésitez pas à faire appel à ses services !"
             </p>
             <div class="mt-6 pt-5 border-t border-gray-100 flex items-center gap-2 text-xs text-gray-400">
               <svg class="w-3.5 h-3.5 text-emerald-500" fill="currentColor" viewBox="0 0 20 20">
                 <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd"/>
               </svg>
-              Avis vérifié · Rénovation salle de bain
+              Avis vérifié · Installation climatisation
             </div>
           </div>
         </div>
 
+        <!-- More reviews teaser -->
         <p class="text-center mt-10 text-sm text-gray-400 font-medium">
           Tous nos avis sont disponibles sur Google Maps
         </p>
@@ -401,8 +550,9 @@
               une estimation précise et sans engagement.
             </p>
 
+            <!-- Contact info -->
             <div class="space-y-5">
-              <a href="tel:0614296528" class="flex items-center gap-4 group">
+              <a href="tel:0769651779" class="flex items-center gap-4 group">
                 <div class="w-10 h-10 border border-gray-200 rounded-full flex items-center justify-center group-hover:border-black transition-colors">
                   <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round"
@@ -411,33 +561,22 @@
                 </div>
                 <div>
                   <p class="text-xs text-gray-400 font-medium">Téléphone</p>
-                  <p class="text-sm font-semibold group-hover:underline">06 14 29 65 28</p>
-                </div>
-              </a>
-
-              <a href="mailto:energies.alsace@outlook.com" class="flex items-center gap-4 group">
-                <div class="w-10 h-10 border border-gray-200 rounded-full flex items-center justify-center group-hover:border-black transition-colors">
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round"
-                      d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"/>
-                  </svg>
-                </div>
-                <div>
-                  <p class="text-xs text-gray-400 font-medium">E-mail</p>
-                  <p class="text-sm font-semibold group-hover:underline">energies.alsace@outlook.com</p>
+                  <p class="text-sm font-semibold group-hover:underline">07 69 65 17 79</p>
                 </div>
               </a>
 
               <div class="flex items-center gap-4">
                 <div class="w-10 h-10 border border-gray-200 rounded-full flex items-center justify-center">
                   <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/>
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/>
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                      d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/>
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                      d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/>
                   </svg>
                 </div>
                 <div>
-                  <p class="text-xs text-gray-400 font-medium">Adresse</p>
-                  <p class="text-sm font-semibold">10 rue des Oeillets<br/>67240 Bischwiller</p>
+                  <p class="text-xs text-gray-400 font-medium">Zone d'intervention</p>
+                  <p class="text-sm font-semibold">Valence & Drôme (26)</p>
                 </div>
               </div>
             </div>
@@ -445,7 +584,12 @@
 
           <!-- Form -->
           <div>
-            <form name="contact" method="POST" onsubmit="handleSubmit(event)" class="space-y-8">
+            <form
+              name="contact"
+              method="POST"
+              onsubmit="handleSubmit(event)"
+              class="space-y-8"
+            >
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-8">
                 <div>
                   <label class="block text-xs font-semibold text-gray-400 uppercase tracking-widest mb-2">Prénom</label>
@@ -471,13 +615,13 @@
                 <label class="block text-xs font-semibold text-gray-400 uppercase tracking-widest mb-2">Type de prestation</label>
                 <select name="prestation" class="input-underline cursor-pointer appearance-none">
                   <option value="" disabled selected>Sélectionnez une prestation</option>
-                  <option value="electricite">Électricité (installation / mise aux normes)</option>
-                  <option value="vmc">Pose de VMC</option>
-                  <option value="depannage">Dépannage électrique (urgence)</option>
-                  <option value="renovation">Travaux de rénovation</option>
-                  <option value="platrerie">Plâtrerie</option>
-                  <option value="sanitaire">Sanitaire</option>
-                  <option value="autre">Autre</option>
+                  <option value="electricite">Travaux d'électricité générale</option>
+                  <option value="normes">Mise aux normes / tableau électrique</option>
+                  <option value="depannage">Dépannage électrique</option>
+                  <option value="irve">Borne de recharge IRVE</option>
+                  <option value="climatisation">Climatisation / pompe à chaleur</option>
+                  <option value="entretien-clim">Entretien ou réparation climatisation</option>
+                  <option value="autre">Autre / Je ne sais pas encore</option>
                 </select>
               </div>
 
@@ -496,6 +640,7 @@
               <p class="text-xs text-gray-400 text-center">Réponse garantie sous 24h · Aucun engagement</p>
             </form>
 
+            <!-- Success message (hidden by default) -->
             <div id="form-success" class="hidden mt-8 p-6 border border-emerald-200 rounded-2xl bg-emerald-50 text-center">
               <svg class="w-8 h-8 text-emerald-500 mx-auto mb-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
@@ -513,23 +658,25 @@
   <footer class="section-divider py-12 px-6">
     <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
       <div>
-        <p class="text-xl font-extrabold tracking-tight">Energies d'Alsace</p>
-        <p class="text-xs text-gray-400 mt-1">Électricité · Rénovation · 67240 Bischwiller</p>
+        <p class="text-xl font-extrabold tracking-tight">MTS26</p>
+        <p class="text-xs text-gray-400 mt-1">Électricité générale & Climatisation · Valence, Drôme</p>
       </div>
       <div class="flex flex-col sm:flex-row gap-2 sm:gap-8 text-sm text-gray-400">
-        <a href="#services" class="hover:text-black transition-colors">Services</a>
+        <a href="#services" class="hover:text-black transition-colors">Électricité</a>
+        <a href="#climatisation" class="hover:text-black transition-colors">Climatisation</a>
         <a href="#avis" class="hover:text-black transition-colors">Avis clients</a>
         <a href="#contact" class="hover:text-black transition-colors">Contact</a>
-        <a href="tel:0614296528" class="hover:text-black transition-colors font-medium">06 14 29 65 28</a>
+        <a href="tel:0769651779" class="hover:text-black transition-colors font-medium">07 69 65 17 79</a>
       </div>
-      <p class="text-xs text-gray-300">© 2025 Energies d'Alsace · Tous droits réservés</p>
+      <p class="text-xs text-gray-300">© 2025 MTS26 · Tous droits réservés</p>
     </div>
   </footer>
 
   <!-- ===== WHATSAPP FLOATING ===== -->
-  <a href="https://wa.me/33614296528?text=Bonjour%2C%20je%20souhaite%20un%20devis%20pour%20une%20prestation."
-     target="_blank" rel="noopener noreferrer"
-     aria-label="Contacter Energies d'Alsace sur WhatsApp"
+  <a href="https://wa.me/33769651779?text=Bonjour%2C%20je%20souhaite%20un%20devis%20pour%20une%20prestation."
+     target="_blank"
+     rel="noopener noreferrer"
+     aria-label="Contacter MTS26 sur WhatsApp"
      class="whatsapp-btn fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full flex items-center justify-center shadow-lg"
      style="background-color: #25D366;">
     <svg viewBox="0 0 32 32" class="w-7 h-7" xmlns="http://www.w3.org/2000/svg">
@@ -539,15 +686,14 @@
   </a>
 
   <script>
-    if (history.scrollRestoration) history.scrollRestoration = 'manual';
-    window.scrollTo(0, 0);
-
     function handleSubmit(e) {
       e.preventDefault();
       const form = e.target;
       const btn = form.querySelector('button[type="submit"]');
       btn.disabled = true;
       btn.textContent = 'Envoi en cours…';
+
+      // Simulate async send (replace with real endpoint)
       setTimeout(() => {
         form.style.display = 'none';
         document.getElementById('form-success').classList.remove('hidden');
