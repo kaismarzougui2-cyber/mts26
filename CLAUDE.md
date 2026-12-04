@@ -32,7 +32,7 @@ Le point de départ est `index.html` : HTML, CSS et JS dans un seul fichier, san
 Jetons CSS correspondants : `--orange`, `--orange-soft`, `--orange-deep`.
 
 - Titres : **Plus Jakarta Sans**, gras, casse normale (pas de majuscules), `letter-spacing` négatif.
-- Texte : **Manrope**. Archivo n'est conservé que pour le bandeau défilant.
+- Texte : **Manrope**. Archivo ne sert plus que pour les sur-titres de section (`.eyebrow`).
 - Logo : toit de maison blanc avec fenêtre et éclair **orange** `#F5821F`, comme la carte de
   visite (SVG dans le rail et la barre mobile).
 - L'orange est réservé aux formes pleines et aux fonds sombres. Sur fond blanc, utiliser
@@ -40,8 +40,10 @@ Jetons CSS correspondants : `--orange`, `--orange-soft`, `--orange-deep`.
 
 ## Direction artistique : à garder
 - Dominante **claire** : fond blanc, cartes gris-bleu pâle, bandes marine pour le contraste.
-  Rythme des sections : hero sombre → bandeau orange → artisan clair → services clairs →
+  Rythme des sections : hero sombre → artisan clair → services clairs →
   méthode marine → galerie/zone clairs → contact orange → pied de page marine.
+  Le bandeau défilant orange qui suivait le hero a été retiré à la demande du client :
+  ne pas le remettre.
 - Coins arrondis (18px / 26px), boutons en pilule, ombres très douces sur les cartes au survol.
 - Sections numérotées `[01]`, `[02]`… listes à puces avec filets de séparation.
 - **Pas de clichés générés par IA** : pas de dégradés violets, pas de blobs, pas d'emojis,
