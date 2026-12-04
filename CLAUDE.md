@@ -11,23 +11,51 @@ Le point de départ est `index.html` : HTML, CSS et JS dans un seul fichier, san
 - Métiers : électricité générale (installation, dépannage, rénovation) et peinture
 
 ## Charte graphique (à respecter)
+
+> Révisée à la demande du client : la direction pétrole/orange d'origine a été
+> remplacée par une palette marine / blanc / doré, reprise d'un site de
+> référence fourni par le client.
+
 | Rôle | Couleur |
 |---|---|
-| Fond principal (pétrole) | `#0E242C` |
-| Fond profond | `#0B1D23` |
-| Pétrole clair / surfaces | `#143340`, `#1D4554` |
-| Accent (orange éclair) | `#F5821F` |
-| Blanc / papier | `#FFFFFF`, `#F3F1EC` |
+| Marine profond (rail, pied de page, cartes sombres) | `#0E1F3D` |
+| Marine (cartes de la méthode) | `#152A4F` |
+| Marine clair (survol, filets) | `#1E3A68`, `#2B4C80` |
+| Accent doré | `#FFC62B` |
+| Doré foncé (filets sur fond clair) | `#C99700` |
+| Fond principal | `#FFFFFF` |
+| Surfaces claires (cartes, puces) | `#F2F6FA`, `#E3EBF4` |
+| Texte | `#0E1F3D` (titres), `#50637F` (courant) |
 
-- Titres : **Archivo** en largeur étendue (`font-variation-settings: "wdth" 118`), majuscules, gras.
-- Texte : **Manrope**.
-- Logo : toit de maison blanc avec fenêtre et éclair orange (recréé en SVG dans l'en-tête).
+- Titres : **Plus Jakarta Sans**, gras, casse normale (pas de majuscules), `letter-spacing` négatif.
+- Texte : **Manrope**. Archivo n'est conservé que pour le bandeau défilant.
+- Logo : toit de maison blanc avec fenêtre et éclair **doré** `#FFC62B` (SVG dans le rail et la barre mobile).
+  ⚠️ La carte de visite d'origine a l'éclair en orange `#F5821F` — à faire trancher par le client.
 
 ## Direction artistique : à garder
-- Style éditorial et brut : grande typographie, filets fins, angles droits, sections numérotées.
-- **Pas de clichés générés par IA** : pas de dégradés violets, pas de blobs, pas d'emojis, pas de cartes à coins arrondis avec ombres, pas d'icônes génériques dans des cercles, pas de « Bienvenue sur notre site ».
-- Hero : cadre aux coins arrondis (24px) sur fond papier, barre de menu flottante semi-transparente, titre en Plus Jakarta Sans (pas en majuscules), boutons en pilule, diaporama de 4 photos avec indicateurs en bas à droite. Voile pétrole à gauche et en bas, sujet de la photo à droite.
+- Dominante **claire** : fond blanc, cartes gris-bleu pâle, bandes marine pour le contraste.
+  Rythme des sections : hero sombre → bandeau doré → artisan clair → services clairs →
+  méthode marine → galerie/zone clairs → contact doré → pied de page marine.
+- Coins arrondis (18px / 26px), boutons en pilule, ombres très douces sur les cartes au survol.
+- Sections numérotées `[01]`, `[02]`… listes à puces avec filets de séparation.
+- **Pas de clichés générés par IA** : pas de dégradés violets, pas de blobs, pas d'emojis,
+  pas d'icônes génériques dans des cercles, pas de « Bienvenue sur notre site ».
+- Hero : **plein écran, photo à fond perdu** (pas de cadre ni de fond papier), voile marine
+  à gauche et en bas, diaporama de 4 photos, indicateurs verticaux à droite (horizontaux en bas
+  à gauche sur mobile).
+- Navigation : rail vertical fixe à gauche (≥ 1100px) avec libellés pivotés et section active en
+  doré ; barre flottante + menu burger en dessous.
 - Animations sobres uniquement. Respecter `prefers-reduced-motion`.
+
+## Pièges connus (déjà corrigés — ne pas réintroduire)
+- Les enfants de grille CSS ne rétrécissent pas sous leur largeur min-content : sans
+  `min-width: 0`, un mot long dans un gros titre élargit la page et provoque un défilement
+  horizontal sur mobile. Garder `min-width: 0` sur les enfants de grille, `overflow-wrap`
+  sur les éléments de texte et `overflow-x: clip` sur `html`.
+- Le contenu du hero doit réserver un `padding-top` suffisant : en alignement bas, il passait
+  sous la barre flottante sur mobile et le kicker était coupé.
+- Vérifier après chaque changement de mise en page que `document.documentElement.scrollWidth`
+  est égal à la largeur du viewport en 390 / 820 / 1440 px.
 
 ## Règles de contenu
 - **Ne jamais inventer** d'avis clients, de notes, de chiffres (« 500 chantiers », « 15 ans d'expérience ») ni de certifications (Qualifelec, RGE, décennale) tant que le client ne les a pas confirmés.
