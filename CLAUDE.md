@@ -51,8 +51,15 @@ Jetons CSS correspondants : `--orange`, `--orange-soft`, `--orange-deep`.
 - Hero : **plein écran, photo à fond perdu** (pas de cadre ni de fond papier), voile marine
   à gauche et en bas, diaporama de 4 photos, indicateurs verticaux à droite (horizontaux en bas
   à gauche sur mobile).
-- Navigation : rail vertical fixe à gauche (≥ 1100px) avec libellés pivotés et section active en
-  orange ; barre flottante + menu burger en dessous.
+- Navigation : **barre horizontale fixe collée en haut, transparente** au-dessus du hero
+  (reprise de la référence). Logo à gauche, liens en majuscules espacées à droite, et un
+  **bloc « Contact » plein en marine collé au coin haut-droit**, sans arrondi ni marge.
+  Au défilement, la barre devient marine opaque et se resserre (84px → 70px).
+  La section active est soulignée en orange.
+  En dessous de 1100px : même barre, mais liens et bloc Contact remplacés par un menu burger
+  qui déroule un panneau pleine largeur.
+  ⚠️ Un rail vertical à gauche avait été essayé puis abandonné à la demande du client :
+  ne pas y revenir.
 - Animations sobres uniquement. Respecter `prefers-reduced-motion`.
 
 ## Pièges connus (déjà corrigés — ne pas réintroduire)
