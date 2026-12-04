@@ -1,558 +1,593 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Energies d'Alsace — Électricité, Rénovation & Dépannage à Bischwiller</title>
-  <meta name="description" content="Électricité, VMC, travaux de rénovation, plâtrerie et sanitaire à Bischwiller. Dépannage 7j/7 24h/24. Devis gratuit." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet" />
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: { sans: ['Inter', 'ui-sans-serif', 'system-ui'] },
-          letterSpacing: { tight: '-0.02em' },
-        },
-      },
-    }
-  </script>
-  <style>
-    * { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
-    html { scroll-behavior: smooth; }
-    body { font-family: 'Inter', sans-serif; letter-spacing: -0.02em; }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elec Home S.R. — Électricien à Magné (79) · Installation, dépannage, rénovation</title>
+<meta name="description" content="Elec Home S.R., électricité générale et peinture à Magné (Deux-Sèvres). Installation, dépannage, rénovation électrique et mise en sécurité. Rudzik Safarian — 07 66 70 44 09.">
+<meta name="theme-color" content="#0E242C">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Manrope:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-    .nav-link { position: relative; }
-    .nav-link::after {
-      content: '';
-      position: absolute;
-      bottom: -2px; left: 0; right: 0;
-      height: 1px; background: #000;
-      transform: scaleX(0); transform-origin: left;
-      transition: transform 0.25s ease;
-    }
-    .nav-link:hover::after { transform: scaleX(1); }
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Electrician",
+  "name": "Elec Home S.R.",
+  "founder": "Rudzik Safarian",
+  "telephone": "+33766704409",
+  "email": "elec.home.sr@gmail.com",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "378 avenue du Marais Poitevin",
+    "postalCode": "79460",
+    "addressLocality": "Magné",
+    "addressRegion": "Deux-Sèvres",
+    "addressCountry": "FR"
+  },
+  "areaServed": "Niort et alentours, Deux-Sèvres"
+}
+</script>
 
-    .input-underline {
-      background: transparent; border: none;
-      border-bottom: 1px solid #d1d5db; border-radius: 0;
-      outline: none; transition: border-color 0.2s ease;
-      width: 100%; padding: 0.625rem 0;
-      font-family: 'Inter', sans-serif; letter-spacing: -0.02em;
-      font-size: 0.9375rem; color: #000;
-    }
-    .input-underline::placeholder { color: #9ca3af; }
-    .input-underline:focus { border-bottom-color: #000; }
-    textarea.input-underline { resize: none; }
+<style>
+  :root{
+    /* Couleurs tirées de la carte de visite */
+    --petrol-900:#0B1D23;
+    --petrol-800:#0E242C;
+    --petrol-700:#143340;
+    --petrol-600:#1D4554;
+    --petrol-400:#4E7482;
+    --orange:#F5821F;
+    --orange-hot:#FF9A3C;
+    --paper:#F3F1EC;
+    --white:#FFFFFF;
+    --muted:#9FB3BA;
+    --line:rgba(255,255,255,.12);
 
-    .star { color: #f59e0b; }
+    --display:"Archivo", system-ui, sans-serif;
+    --body:"Manrope", system-ui, sans-serif;
+    --jakarta:"Plus Jakarta Sans", system-ui, sans-serif;
+    --pad:clamp(20px, 5vw, 72px);
+    --ease:cubic-bezier(.2,.7,.1,1);
+  }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--body);background:var(--petrol-800);color:var(--white);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  img{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+  ::selection{background:var(--orange);color:var(--petrol-900)}
 
-    @keyframes pulse-soft {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(37,211,102,0.35); }
-      50%       { box-shadow: 0 0 0 10px rgba(37,211,102,0); }
-    }
-    .whatsapp-btn { animation: pulse-soft 2.4s ease-in-out infinite; }
+  .display{font-family:var(--display);font-variation-settings:"wdth" 118;font-weight:800;letter-spacing:-.02em;line-height:.92;text-transform:uppercase}
+  .eyebrow{font-family:var(--display);font-variation-settings:"wdth" 100;font-weight:600;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--orange);display:inline-flex;align-items:center;gap:10px}
+  .eyebrow::before{content:"";width:22px;height:2px;background:currentColor}
+  .wrap{padding-inline:var(--pad);max-width:1440px;margin-inline:auto}
 
-    .section-divider { border-top: 1px solid #e5e7eb; }
+  /* ---------- Boutons ---------- */
+  .btn{display:inline-flex;align-items:center;gap:12px;font-family:var(--display);font-variation-settings:"wdth" 110;font-weight:700;font-size:14px;letter-spacing:.06em;text-transform:uppercase;padding:18px 26px;border:1.5px solid transparent;transition:background .3s var(--ease),color .3s var(--ease),border-color .3s var(--ease),transform .3s var(--ease)}
+  .btn svg{width:18px;height:18px;transition:transform .3s var(--ease)}
+  .btn:hover svg{transform:translateX(4px)}
+  .btn-orange{background:var(--orange);color:var(--petrol-900)}
+  .btn-orange:hover{background:var(--white)}
+  .btn-ghost{border-color:rgba(255,255,255,.4);color:var(--white)}
+  .btn-ghost:hover{border-color:var(--white);background:var(--white);color:var(--petrol-900)}
 
-    .service-card { transition: box-shadow 0.25s ease, transform 0.25s ease; }
-    .service-card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 8px 30px rgba(0,0,0,0.07);
-    }
+  /* ---------- En-tête (barre flottante dans le cadre) ---------- */
+  .header{position:fixed;top:16px;left:16px;right:16px;z-index:50;pointer-events:none}
+  .header .bar{pointer-events:auto;display:flex;align-items:center;justify-content:space-between;height:68px;padding:0 10px 0 clamp(18px,3vw,40px);background:rgba(11,29,35,.55);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-radius:24px 24px 0 0;transition:background .4s var(--ease),border-radius .4s var(--ease),margin .4s var(--ease)}
+  .header.scrolled .bar{background:rgba(11,29,35,.92);border-radius:16px;margin-inline:clamp(0px,4vw,60px);box-shadow:0 12px 40px rgba(0,0,0,.3)}
+  .logo{display:flex;align-items:center;gap:10px}
+  .logo svg{width:36px;height:36px}
+  .logo-txt{font-family:var(--jakarta);font-weight:700;font-size:16px;letter-spacing:-.01em;line-height:1}
+  .logo-txt small{display:block;font-weight:500;font-size:10px;letter-spacing:.14em;color:var(--muted);margin-top:4px;text-transform:uppercase}
+  .nav{display:flex;align-items:center;gap:clamp(24px,3.4vw,52px)}
+  .nav a{font-family:var(--jakarta);font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.85);position:relative;transition:color .25s}
+  .nav a::after{content:"";position:absolute;left:0;bottom:-8px;width:100%;height:2px;background:var(--orange);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
+  .nav a:hover{color:var(--white)}
+  .nav a:hover::after{transform:scaleX(1)}
+  .nav .nav-cta{background:var(--orange);color:var(--petrol-900);padding:14px 22px;border-radius:10px;margin-left:clamp(0px,4vw,60px);transition:background .3s}
+  .nav .nav-cta:hover{background:var(--white);color:var(--petrol-900)}
+  .nav .nav-cta::after{display:none}
+  .burger{display:none;width:44px;height:44px;background:none;border:1px solid var(--line);border-radius:10px;color:var(--white);cursor:pointer}
+  .burger span{display:block;width:18px;height:2px;background:currentColor;margin:4px auto;transition:transform .3s var(--ease),opacity .3s}
 
-    .review-card { box-shadow: 0 2px 16px rgba(0,0,0,0.06); }
+  /* ---------- Hero encadré ---------- */
+  .hero-frame{padding:16px;background:var(--paper)}
+  .hero{position:relative;height:calc(100svh - 32px);min-height:600px;border-radius:24px;overflow:hidden;isolation:isolate;display:flex;align-items:center}
+  .slide{position:absolute;inset:0;z-index:-2;opacity:0;transition:opacity 1.4s var(--ease)}
+  .slide.on{opacity:1}
+  .slide img{width:100%;height:100%;object-fit:cover;transform:scale(1.06);transition:transform 7s linear}
+  .slide.on img{transform:scale(1)}
+  .slide.flip img{transform:scaleX(-1) scale(1.06);object-position:30% 30%}
+  .slide.flip.on img{transform:scaleX(-1) scale(1)}
+  .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:
+      linear-gradient(90deg, rgba(11,29,35,.88) 0%, rgba(11,29,35,.55) 42%, rgba(11,29,35,.05) 75%),
+      linear-gradient(0deg, rgba(20,51,64,.95) 0%, rgba(20,51,64,.35) 30%, rgba(20,51,64,0) 55%)}
+  .hero-content{width:100%;padding-top:68px}
+  .hero-kicker{font-family:var(--jakarta);font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--orange);display:inline-flex;align-items:center;gap:10px}
+  .hero-kicker svg{width:14px;height:18px}
+  .hero h1{font-family:var(--jakarta);font-weight:600;font-size:clamp(38px,5.2vw,80px);line-height:1.08;letter-spacing:-.025em;max-width:15ch;margin:20px 0 26px}
+  .hero h1 span{display:block}
+  .hero h1 em{font-style:normal;color:var(--orange)}
+  .hero-sub{max-width:480px;font-size:clamp(15px,1.15vw,17px);color:rgba(255,255,255,.88)}
+  .hero-sub strong{color:var(--white)}
+  .hero-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:38px}
+  .pill{display:inline-flex;align-items:center;gap:10px;font-family:var(--jakarta);font-weight:600;font-size:15px;padding:15px 28px;border-radius:999px;transition:background .3s,color .3s,transform .3s var(--ease)}
+  .pill:hover{transform:translateY(-2px)}
+  .pill-white{background:var(--white);color:var(--petrol-900)}
+  .pill-white:hover{background:var(--orange)}
+  .pill-line{border:1.5px solid rgba(255,255,255,.5);color:var(--white)}
+  .pill-line:hover{background:rgba(255,255,255,.12);border-color:var(--white)}
+  .pill svg{width:16px;height:16px}
+  .dots{position:absolute;right:clamp(24px,13vw,190px);bottom:46px;display:flex;gap:10px}
+  .dots button{width:16px;height:3px;border:0;background:rgba(255,255,255,.45);cursor:pointer;padding:0;transition:width .5s var(--ease),background .3s}
+  .dots button.on{width:44px;background:var(--white)}
+  .dots button:focus-visible{outline:2px solid var(--orange);outline-offset:4px}
+  .hero-meta{position:absolute;left:var(--pad);bottom:40px;font-family:var(--jakarta);font-size:13px;color:rgba(255,255,255,.7);display:flex;gap:28px}
+  .hero-meta b{color:var(--white);font-weight:600}
 
-    .btn-primary {
-      background: #000; color: #fff;
-      transition: background 0.2s ease, transform 0.15s ease;
-    }
-    .btn-primary:hover { background: #1a1a1a; transform: translateY(-1px); }
-    .btn-primary:active { transform: translateY(0); }
+  .fade-up{opacity:0;transform:translateY(30px);animation:fadeUp 1s var(--ease) forwards}
+  .d1{animation-delay:.25s}.d2{animation-delay:.4s}.d3{animation-delay:.55s}.d4{animation-delay:.7s}
+  @keyframes fadeUp{to{opacity:1;transform:none}}
 
-    .urgence-card { background: #000; color: #fff; }
-  </style>
+  /* ---------- Bandeau défilant ---------- */
+  .ticker{background:var(--orange);color:var(--petrol-900);overflow:hidden;white-space:nowrap;border-block:1px solid var(--petrol-900)}
+  .ticker-track{display:inline-flex;animation:ticker 32s linear infinite}
+  .ticker span{font-family:var(--display);font-variation-settings:"wdth" 120;font-weight:800;font-size:clamp(18px,2vw,26px);text-transform:uppercase;padding:18px 0;display:inline-flex;align-items:center}
+  .ticker span::after{content:"";width:14px;height:22px;margin:0 32px;background:var(--petrol-900);clip-path:polygon(55% 0,0 58%,42% 58%,30% 100%,100% 38%,56% 38%)}
+  @keyframes ticker{to{transform:translateX(-50%)}}
+
+  /* ---------- Sections ---------- */
+  section{position:relative}
+  .sec{padding-block:clamp(90px,12vw,170px)}
+  .sec-head{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:clamp(50px,6vw,90px)}
+  .sec-head h2{font-size:clamp(40px,6vw,96px);margin-top:18px}
+  .sec-head p{color:var(--muted);max-width:460px;justify-self:end;font-size:17px}
+
+  /* Services — liste avec aperçu photo */
+  .services{background:var(--petrol-800)}
+  .svc-list{border-top:1px solid var(--line)}
+  .svc{display:grid;grid-template-columns:90px 1.1fr 1fr 60px;gap:30px;align-items:center;padding:34px 0;border-bottom:1px solid var(--line);position:relative;cursor:default}
+  .svc-num{font-family:var(--display);font-variation-settings:"wdth" 100;font-weight:600;color:var(--orange);font-size:14px;letter-spacing:.1em}
+  .svc h3{font-family:var(--display);font-variation-settings:"wdth" 115;font-weight:800;text-transform:uppercase;font-size:clamp(26px,3.2vw,48px);line-height:1;letter-spacing:-.01em;transition:transform .5s var(--ease),color .3s}
+  .svc p{color:var(--muted);font-size:16px;max-width:440px}
+  .svc-arrow{width:52px;height:52px;border:1px solid var(--line);display:grid;place-items:center;transition:background .3s,border-color .3s,transform .5s var(--ease)}
+  .svc-arrow svg{width:20px;height:20px}
+  .svc:hover h3{transform:translateX(14px);color:var(--orange)}
+  .svc:hover .svc-arrow{background:var(--orange);border-color:var(--orange);color:var(--petrol-900);transform:rotate(-45deg)}
+  .svc-preview{position:fixed;width:300px;height:380px;pointer-events:none;z-index:40;opacity:0;transform:translate(-50%,-50%) scale(.85) rotate(-3deg);transition:opacity .3s,transform .45s var(--ease);overflow:hidden;border:4px solid var(--orange)}
+  .svc-preview.on{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(-3deg)}
+  .svc-preview img{width:100%;height:100%;object-fit:cover}
+
+  /* Bloc photo + texte */
+  .split{display:grid;grid-template-columns:1fr 1fr;min-height:90vh;background:var(--paper);color:var(--petrol-900)}
+  .split-img{position:relative;overflow:hidden}
+  .split-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .split-img .tag{position:absolute;left:24px;bottom:24px;background:var(--orange);color:var(--petrol-900);font-family:var(--display);font-variation-settings:"wdth" 110;font-weight:700;font-size:12px;letter-spacing:.14em;text-transform:uppercase;padding:10px 14px}
+  .split-txt{padding:clamp(50px,7vw,120px) var(--pad);display:flex;flex-direction:column;justify-content:center}
+  .split-txt .eyebrow{color:#C9620C}
+  .split-txt h2{font-size:clamp(38px,4.8vw,78px);margin:20px 0 30px}
+  .split-txt p{font-size:18px;color:#3A5560;max-width:520px;margin-bottom:18px}
+  .facts{display:grid;grid-template-columns:repeat(2,1fr);margin-top:40px;border-top:1.5px solid var(--petrol-900)}
+  .fact{padding:22px 20px 0 0}
+  .fact b{display:block;font-family:var(--display);font-variation-settings:"wdth" 115;font-weight:800;font-size:22px;text-transform:uppercase;margin-bottom:6px}
+  .fact span{font-size:15px;color:#3A5560}
+
+  /* Méthode */
+  .method{background:var(--petrol-900)}
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);border-left:1px solid var(--line)}
+  .step{padding:40px 30px 50px;border-right:1px solid var(--line);border-top:1px solid var(--line);border-bottom:1px solid var(--line);position:relative;transition:background .4s var(--ease)}
+  .step:hover{background:var(--petrol-700)}
+  .step-n{font-family:var(--display);font-variation-settings:"wdth" 125;font-weight:900;font-size:88px;line-height:1;color:transparent;-webkit-text-stroke:1.5px var(--petrol-400);transition:color .4s,-webkit-text-stroke-color .4s}
+  .step:hover .step-n{color:var(--orange);-webkit-text-stroke-color:var(--orange)}
+  .step h3{font-family:var(--display);font-variation-settings:"wdth" 110;font-weight:700;text-transform:uppercase;font-size:20px;margin:40px 0 12px;letter-spacing:.02em}
+  .step p{color:var(--muted);font-size:15px}
+
+  /* Galerie */
+  .gallery{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:280px 280px;gap:6px;padding-inline:6px;background:var(--petrol-800)}
+  .g{overflow:hidden;position:relative}
+  .g img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease),filter .6s}
+  .g:hover img{transform:scale(1.06)}
+  .g1{grid-row:span 2}
+  .g4{grid-column:span 2}
+
+  /* Zone */
+  .zone{background:var(--petrol-800)}
+  .zone-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(40px,6vw,100px);align-items:stretch}
+  .towns{display:flex;flex-wrap:wrap;gap:10px;margin-top:36px}
+  .towns li{list-style:none;border:1px solid var(--line);padding:10px 16px;font-size:14px;color:rgba(255,255,255,.85);transition:border-color .3s,color .3s}
+  .towns li:first-child{border-color:var(--orange);color:var(--orange)}
+  .towns li:hover{border-color:var(--white)}
+  .map{min-height:440px;border:1px solid var(--line);overflow:hidden;position:relative}
+  .map iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:grayscale(1) invert(.92) hue-rotate(180deg) contrast(.9)}
+
+  /* Contact */
+  .contact{background:var(--orange);color:var(--petrol-900);overflow:hidden}
+  .contact .eyebrow{color:var(--petrol-900)}
+  .contact-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(40px,6vw,100px)}
+  .contact h2{font-size:clamp(46px,7.5vw,130px);margin:20px 0 40px}
+  .big-phone{font-family:var(--display);font-variation-settings:"wdth" 120;font-weight:800;font-size:clamp(30px,4vw,58px);display:inline-block;border-bottom:3px solid var(--petrol-900);line-height:1.1;transition:color .3s}
+  .big-phone:hover{color:var(--white);border-color:var(--white)}
+  .c-lines{margin-top:40px;display:grid;gap:14px;font-size:17px;font-weight:500}
+  .c-lines a:hover{text-decoration:underline}
+  .socials{display:flex;gap:10px;margin-top:34px}
+  .socials a{width:50px;height:50px;border:1.5px solid var(--petrol-900);display:grid;place-items:center;transition:background .3s,color .3s}
+  .socials a:hover{background:var(--petrol-900);color:var(--orange)}
+  .socials svg{width:20px;height:20px}
+  form{background:var(--petrol-900);color:var(--white);padding:clamp(28px,4vw,50px);display:grid;gap:22px;align-self:start}
+  form h3{font-family:var(--display);font-variation-settings:"wdth" 115;font-weight:800;text-transform:uppercase;font-size:26px}
+  .field{display:grid;gap:8px}
+  .field label{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600}
+  .field input,.field select,.field textarea{background:transparent;border:0;border-bottom:1.5px solid var(--petrol-400);color:var(--white);font:inherit;font-size:16px;padding:10px 0;outline:none;transition:border-color .3s}
+  .field select option{background:var(--petrol-900)}
+  .field textarea{resize:vertical;min-height:90px}
+  .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--orange)}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  form .btn{justify-content:center;border:0;cursor:pointer;width:100%}
+  .form-note{font-size:12px;color:var(--muted)}
+
+  /* Pied de page */
+  footer{background:var(--petrol-900);padding-block:60px 30px;border-top:1px solid var(--line)}
+  .foot-top{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;padding-bottom:50px;border-bottom:1px solid var(--line)}
+  .foot-word{font-size:clamp(56px,13vw,220px);color:transparent;-webkit-text-stroke:1.5px var(--petrol-600);line-height:.8}
+  .foot-bot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px;padding-top:26px;font-size:13px;color:var(--muted)}
+  .foot-bot a:hover{color:var(--orange)}
+
+  /* Bouton appel mobile */
+  .call-fab{display:none;position:fixed;right:16px;bottom:16px;z-index:60;width:62px;height:62px;border-radius:50%;background:var(--orange);color:var(--petrol-900);place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+  .call-fab svg{width:26px;height:26px}
+
+  /* Apparition au défilement */
+  .reveal{opacity:0;transform:translateY(40px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+  .reveal.in{opacity:1;transform:none}
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:1024px){
+    .steps{grid-template-columns:repeat(2,1fr)}
+    .svc{grid-template-columns:60px 1fr 52px}
+    .svc p{grid-column:2/3}
+    .svc-arrow{grid-row:1;grid-column:3}
+    .svc-preview{display:none}
+  }
+  @media (max-width:860px){
+    .header{top:10px;left:10px;right:10px}
+    .header .bar{height:62px;border-radius:18px;background:rgba(11,29,35,.75)}
+    .nav{position:fixed;inset:82px 10px auto 10px;background:var(--petrol-900);border-radius:18px;flex-direction:column;align-items:flex-start;padding:30px 24px;gap:22px;opacity:0;visibility:hidden;transform:translateY(-10px);transition:opacity .35s,transform .35s var(--ease),visibility .35s}
+    .nav.open{opacity:1;visibility:visible;transform:none}
+    .nav a{font-size:15px}
+    .nav .nav-cta{margin-left:0}
+    .hero-frame{padding:10px}
+    .hero{height:calc(100svh - 20px);border-radius:18px;align-items:flex-end;padding-bottom:90px}
+    .slide img{object-position:30% center}
+    .slide.flip img{object-position:22% 30%}
+    .hero::before{background:linear-gradient(0deg, rgba(11,29,35,.95) 0%, rgba(11,29,35,.7) 50%, rgba(11,29,35,.2) 100%)}
+    .dots{right:auto;left:var(--pad);bottom:40px}
+    .burger{display:block}
+    .burger.open span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+    .burger.open span:nth-child(2){opacity:0}
+    .burger.open span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+    .hero-meta{display:none}
+    .sec-head,.split,.zone-grid,.contact-grid{grid-template-columns:1fr}
+    .sec-head p{justify-self:start}
+    .split-img{min-height:60vh}
+    .gallery{grid-template-columns:1fr 1fr;grid-template-rows:220px 220px 220px}
+    .g1{grid-row:span 1;grid-column:span 2}
+    .g4{grid-column:span 2}
+    .call-fab{display:grid}
+  }
+  @media (max-width:560px){
+    .steps{grid-template-columns:1fr}
+    .row2,.facts{grid-template-columns:1fr}
+    .svc{grid-template-columns:1fr 52px;gap:14px 20px}
+    .svc-num{grid-column:1/-1}
+    .svc h3{grid-column:1}
+    .svc p{grid-column:1/-1}
+    .svc-arrow{grid-row:2;grid-column:2}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    .reveal,.fade-up{opacity:1;transform:none}
+    .hero-img img{transform:none}
+    .bolt-line{transform:none}
+  }
+</style>
 </head>
-<body class="bg-white text-black">
+<body>
 
-  <!-- ===== NAV ===== -->
-  <header class="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-sm border-b border-gray-100">
-    <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
-      <!-- Logo -->
-      <a href="#" class="flex items-center gap-2.5">
-        <svg viewBox="0 0 30 20" class="w-6 h-4 rounded-sm flex-shrink-0" xmlns="http://www.w3.org/2000/svg">
-          <rect width="10" height="20" fill="#002395"/>
-          <rect x="10" width="10" height="20" fill="#fff"/>
-          <rect x="20" width="10" height="20" fill="#ED2939"/>
-        </svg>
-        <span class="text-xl font-extrabold tracking-tight leading-none">ENERGIES D'ALSACE</span>
-        <span class="hidden lg:block text-xs font-medium text-gray-400 uppercase tracking-widest pt-px">Électricité · Rénovation · Bischwiller</span>
-      </a>
+<!-- ============ EN-TÊTE ============ -->
+<header class="header" id="header">
+  <div class="bar">
+    <a href="#top" class="logo" aria-label="Elec Home S.R. — accueil">
+      <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <path d="M6 24 24 8l18 16" stroke="#fff" stroke-width="3" stroke-linecap="square"/>
+        <rect x="19" y="21" width="10" height="10" stroke="#fff" stroke-width="2.2"/>
+        <path d="M24 21v10M19 26h10" stroke="#fff" stroke-width="2.2"/>
+        <path d="M11 6 4 22h6l-3 14 11-18h-6l4-12z" fill="#F5821F"/>
+      </svg>
+      <span class="logo-txt">Elec Home S.R.<small>Électricien · Peintre</small></span>
+    </a>
+    <nav class="nav" id="nav">
+      <a href="#top">Accueil</a>
+      <a href="#services">Services</a>
+      <a href="#artisan">L'artisan</a>
+      <a href="#methode">Méthode</a>
+      <a href="#zone">Zone</a>
+      <a href="#contact" class="nav-cta">Contact</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
 
-      <!-- Nav links (desktop) -->
-      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-600">
-        <a href="#services" class="nav-link hover:text-black transition-colors">Services</a>
-        <a href="#avis" class="nav-link hover:text-black transition-colors">Avis clients</a>
-        <a href="#contact" class="nav-link hover:text-black transition-colors">Contact</a>
-      </nav>
+<main id="top">
 
-      <!-- CTA -->
-      <a href="tel:0614296528"
-         class="btn-primary inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-sm font-semibold">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round"
-            d="M3 5a2 2 0 012-2h2.28a2 2 0 011.897 1.368l.878 2.632a2 2 0 01-.45 2.109L8 11c1.137 2.274 3.726 4.863 6 6l1.89-1.605a2 2 0 012.11-.45l2.632.878A2 2 0 0122 17.72V20a2 2 0 01-2 2h-1C9.163 22 2 14.837 2 6V5z"/>
-        </svg>
-        Appeler l'expert
-      </a>
+<!-- ============ HERO ============ -->
+<div class="hero-frame">
+<section class="hero" aria-label="Accueil">
+  <!-- Diaporama : photos Unsplash (licence libre). À remplacer idéalement par de vraies photos de Rudzik. -->
+  <!-- Photo fournie par le client (img/hero-electricien.jpg) : retournée en miroir pour placer l'électricien à droite, à l'opposé du texte -->
+  <div class="slide on flip"><img src="img/hero-electricien.jpg" alt="Électricien au casque orange câblant un tableau électrique" fetchpriority="high"></div>
+  <div class="slide"><img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=2400&q=80" alt="Électricien casqué intervenant sur un tableau électrique" loading="lazy"></div>
+  <div class="slide"><img src="https://images.unsplash.com/photo-1758101755915-462eddc23f57?auto=format&fit=crop&w=2400&q=80" alt="Test d'un tableau électrique au multimètre" loading="lazy"></div>
+  <div class="slide"><img src="https://images.unsplash.com/photo-1621905252507-b35492cc74b4?auto=format&fit=crop&w=2400&q=80" alt="Électricien en tenue de chantier devant un coffret" loading="lazy"></div>
+
+  <div class="wrap hero-content">
+    <span class="hero-kicker fade-up"><svg viewBox="0 0 14 18" fill="currentColor"><path d="M8 0 0 10h5l-2 8 9-11H7l1-7z"/></svg>Électricien à Magné · Deux-Sèvres</span>
+    <h1 class="fade-up d1"><span>Votre installation,</span><span>entre de <em>bonnes mains.</em></span></h1>
+    <p class="hero-sub fade-up d2">Chez <strong>Elec Home S.R.</strong>, je m'occupe de l'installation, du dépannage et de la rénovation électrique de votre maison, puis des finitions en peinture. Un seul artisan, de la première visite au chantier terminé.</p>
+    <div class="hero-ctas fade-up d3">
+      <a href="#contact" class="pill pill-white">Demander un devis</a>
+      <a href="tel:+33766704409" class="pill pill-line">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg>
+        07 66 70 44 09</a>
     </div>
-  </header>
+  </div>
 
-  <!-- ===== HERO ===== -->
-  <main>
-    <section class="pt-32 pb-24 md:pt-44 md:pb-36 px-6">
-      <div class="max-w-4xl mx-auto">
+  <div class="hero-meta fade-up d4"><span><b>Rudzik Safarian</b></span><span>378 av. du Marais Poitevin, 79460 Magné</span></div>
+  <div class="dots" role="tablist" aria-label="Choisir la photo">
+    <button class="on" aria-label="Photo 1"></button><button aria-label="Photo 2"></button><button aria-label="Photo 3"></button><button aria-label="Photo 4"></button>
+  </div>
+</section>
+</div>
 
-        <!-- Badge urgence -->
-        <div class="inline-flex items-center gap-2 border border-gray-200 rounded-full px-4 py-1.5 mb-10 text-xs font-semibold uppercase tracking-widest text-gray-500">
-          <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 inline-block"></span>
-          Dépannage 7j/7 · 24h/24 · Bischwiller & alentours
-        </div>
+<!-- ============ BANDEAU ============ -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <span>Installation</span><span>Dépannage</span><span>Rénovation</span><span>Tableaux électriques</span><span>Mise en sécurité</span><span>Peinture</span>
+    <span>Installation</span><span>Dépannage</span><span>Rénovation</span><span>Tableaux électriques</span><span>Mise en sécurité</span><span>Peinture</span>
+  </div>
+</div>
 
-        <h1 class="font-extrabold tracking-tight leading-[1.0] mb-8">
-          <span class="block text-4xl sm:text-5xl md:text-6xl">ÉLECTRICITÉ &<br/>RÉNOVATION</span>
-          <span class="block text-xl sm:text-2xl md:text-3xl text-gray-400 mt-3">VMC · Plâtrerie · Sanitaire · Dépannage</span>
-        </h1>
-
-        <p class="text-lg md:text-xl text-gray-500 font-normal max-w-2xl leading-relaxed mb-12">
-          Artisan de confiance à <strong class="text-black font-semibold">Bischwiller</strong>.
-          Tous travaux d'électricité, rénovation complète, plâtrerie et sanitaire —
-          avec <strong class="text-black font-semibold">devis gratuit</strong> et
-          <strong class="text-black font-semibold">respect des délais</strong> garanti.
-        </p>
-
-        <div class="flex flex-col sm:flex-row gap-4">
-          <a href="tel:0614296528"
-             class="btn-primary inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full text-base font-semibold">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round"
-                d="M3 5a2 2 0 012-2h2.28a2 2 0 011.897 1.368l.878 2.632a2 2 0 01-.45 2.109L8 11c1.137 2.274 3.726 4.863 6 6l1.89-1.605a2 2 0 012.11-.45l2.632.878A2 2 0 0122 17.72V20a2 2 0 01-2 2h-1C9.163 22 2 14.837 2 6V5z"/>
-            </svg>
-            06 14 29 65 28
-          </a>
-          <a href="#contact"
-             class="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full border border-gray-200 text-base font-semibold text-gray-700 hover:border-black hover:text-black transition-colors">
-            Demander un devis gratuit
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
-            </svg>
-          </a>
-        </div>
-
-        <!-- Stats -->
-        <div class="mt-20 grid grid-cols-3 gap-0 border border-gray-100 rounded-2xl overflow-hidden">
-          <div class="px-6 py-6 md:px-8 md:py-8 border-r border-gray-100">
-            <p class="text-3xl md:text-4xl font-extrabold tracking-tight">7/7</p>
-            <p class="text-sm text-gray-500 mt-1 font-medium">Dépannage 24h/24</p>
-          </div>
-          <div class="px-6 py-6 md:px-8 md:py-8 border-r border-gray-100">
-            <p class="text-3xl md:text-4xl font-extrabold tracking-tight">100%</p>
-            <p class="text-sm text-gray-500 mt-1 font-medium">Devis gratuit</p>
-          </div>
-          <div class="px-6 py-6 md:px-8 md:py-8">
-            <p class="text-3xl md:text-4xl font-extrabold tracking-tight">✓</p>
-            <p class="text-sm text-gray-500 mt-1 font-medium">Respect des délais</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== BANDEAU CONFIANCE ===== -->
-    <div class="section-divider">
-      <div class="max-w-6xl mx-auto px-6 py-6 flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-10">
-        <div class="flex items-center gap-3">
-          <div class="w-8 h-8 rounded-full bg-black flex items-center justify-center flex-shrink-0">
-            <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z"/>
-            </svg>
-          </div>
-          <div>
-            <p class="text-sm font-bold">Dépannage 7j/7 · 24h/24</p>
-            <p class="text-xs text-gray-400">Intervention rapide garantie</p>
-          </div>
-        </div>
-
-        <div class="hidden sm:block w-px h-8 bg-gray-200"></div>
-
-        <div class="flex items-center gap-3">
-          <div class="w-8 h-8 rounded-full bg-black flex items-center justify-center flex-shrink-0">
-            <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
-            </svg>
-          </div>
-          <div>
-            <p class="text-sm font-bold">Devis gratuit</p>
-            <p class="text-xs text-gray-400">Réponse sous 24 heures</p>
-          </div>
-        </div>
-
-        <div class="hidden sm:block w-px h-8 bg-gray-200"></div>
-
-        <div class="flex items-center gap-2 text-sm text-gray-500 font-medium">
-          <svg class="w-4 h-4 text-emerald-500" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
-          </svg>
-          Artisan local · Bischwiller, 67240
-        </div>
-      </div>
-    </div>
-
-    <!-- ===== SERVICES ===== -->
-    <section id="services" class="section-divider py-24 md:py-32 px-6">
-      <div class="max-w-6xl mx-auto">
-        <div class="mb-16">
-          <p class="text-xs font-semibold uppercase tracking-widest text-gray-400 mb-4">Nos prestations</p>
-          <h2 class="text-3xl md:text-4xl font-extrabold tracking-tight">Ce que nous faisons,<br />nous le faisons bien.</h2>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-
-          <!-- Service 1 — Électricité & VMC (carte noire) -->
-          <div class="urgence-card service-card rounded-2xl p-8">
-            <div class="mb-8">
-              <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" stroke-width="1.25" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z"/>
-              </svg>
-            </div>
-            <div class="inline-flex items-center gap-1.5 bg-white/10 rounded-full px-3 py-1 text-xs font-semibold text-white mb-4 uppercase tracking-widest">
-              Dépannage 7j/7
-            </div>
-            <h3 class="text-xl font-bold tracking-tight mb-3 text-white">Électricité & VMC</h3>
-            <p class="text-gray-300 text-sm leading-relaxed">
-              Installations électriques neuves, mises aux normes, tableau électrique, dépannage rapide.
-              Pose et entretien de VMC pour un air sain dans votre logement.
-            </p>
-            <div class="mt-8 pt-6 border-t" style="border-color:#333;">
-              <ul class="space-y-2 text-sm" style="color:#d1d5db;">
-                <li class="flex items-center gap-2"><span class="w-1 h-1 bg-white rounded-full"></span>Tableau & mise aux normes</li>
-                <li class="flex items-center gap-2"><span class="w-1 h-1 bg-white rounded-full"></span>Dépannage 24h/24</li>
-                <li class="flex items-center gap-2"><span class="w-1 h-1 bg-white rounded-full"></span>Pose & entretien VMC</li>
-              </ul>
-            </div>
-          </div>
-
-          <!-- Service 2 — Travaux de rénovation -->
-          <div class="service-card border border-gray-100 rounded-2xl p-8">
-            <div class="mb-8">
-              <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.25" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round"
-                  d="M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25"/>
-              </svg>
-            </div>
-            <h3 class="text-xl font-bold tracking-tight mb-3">Travaux de rénovation</h3>
-            <p class="text-gray-500 text-sm leading-relaxed">
-              Réfection complète de cuisine, salle de bain et pièces à vivre.
-              Rénovation partielle ou totale, avec un résultat soigné et dans les délais convenus.
-            </p>
-            <div class="mt-8 pt-6 border-t border-gray-100">
-              <ul class="space-y-2 text-sm text-gray-500">
-                <li class="flex items-center gap-2"><span class="w-1 h-1 bg-black rounded-full"></span>Réfection cuisine & salle de bain</li>
-                <li class="flex items-center gap-2"><span class="w-1 h-1 bg-black rounded-full"></span>Rénovation complète</li>
-                <li class="flex items-center gap-2"><span class="w-1 h-1 bg-black rounded-full"></span>Respect des délais garanti</li>
-              </ul>
-            </div>
-          </div>
-
-          <!-- Service 3 — Plâtrerie & Sanitaire -->
-          <div class="service-card border border-gray-100 rounded-2xl p-8">
-            <div class="mb-8">
-              <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.25" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round"
-                  d="M11.42 15.17L17.25 21A2.652 2.652 0 0021 17.25l-5.877-5.877M11.42 15.17l2.496-3.03c.317-.384.74-.626 1.208-.766M11.42 15.17l-4.655 5.653a2.548 2.548 0 11-3.586-3.586l6.837-5.63m5.108-.233c.55-.164 1.163-.188 1.743-.14a4.5 4.5 0 004.486-6.336l-3.276 3.277a3.004 3.004 0 01-2.25-2.25l3.276-3.276a4.5 4.5 0 00-6.336 4.486c.091 1.076-.071 2.264-.904 2.95l-.102.085m-1.745 1.437L5.909 7.5H4.5L2.25 3.75l1.5-1.5L7.5 4.5v1.409l4.26 4.26m-1.745 1.437 1.745-1.437m6.615 8.206L15.75 15.75M4.867 19.125h.008v.008h-.008v-.008z"/>
-              </svg>
-            </div>
-            <h3 class="text-xl font-bold tracking-tight mb-3">Plâtrerie & Sanitaire</h3>
-            <p class="text-gray-500 text-sm leading-relaxed">
-              Travaux de plâtrerie, cloisons, doublages et finitions.
-              Installation et dépannage sanitaire pour votre confort au quotidien.
-            </p>
-            <div class="mt-8 pt-6 border-t border-gray-100">
-              <ul class="space-y-2 text-sm text-gray-500">
-                <li class="flex items-center gap-2"><span class="w-1 h-1 bg-black rounded-full"></span>Cloisons & doublages</li>
-                <li class="flex items-center gap-2"><span class="w-1 h-1 bg-black rounded-full"></span>Enduits & finitions</li>
-                <li class="flex items-center gap-2"><span class="w-1 h-1 bg-black rounded-full"></span>Installation & dépannage sanitaire</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-
-        <!-- Bandeau urgence -->
-        <div class="mt-10 border border-gray-100 rounded-2xl px-8 py-6 flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-10">
-          <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-full bg-black flex items-center justify-center flex-shrink-0">
-              <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M14.857 17.082a23.848 23.848 0 005.454-1.31A8.967 8.967 0 0118 9.75v-.7V9A6 6 0 006 9v.75a8.967 8.967 0 01-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 01-5.714 0m5.714 0a3 3 0 11-5.714 0"/>
-              </svg>
-            </div>
-            <div>
-              <p class="font-bold text-sm">Urgence électrique ?</p>
-              <p class="text-xs text-gray-400">Disponible 7 jours sur 7, 24h sur 24</p>
-            </div>
-          </div>
-          <div class="hidden sm:block w-px h-8 bg-gray-200"></div>
-          <p class="text-sm text-gray-500 leading-relaxed">
-            Panne électrique, court-circuit, disjoncteur qui saute ?
-            Appelez-nous directement au <strong class="text-black">06 14 29 65 28</strong> —
-            nous intervenons en urgence dans tout le secteur de Bischwiller et ses alentours.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== SOCIAL PROOF ===== -->
-    <section id="avis" class="section-divider py-24 md:py-32 px-6 bg-gray-50/50">
-      <div class="max-w-6xl mx-auto">
-        <div class="mb-16">
-          <p class="text-xs font-semibold uppercase tracking-widest text-gray-400 mb-4">Ce que disent nos clients</p>
-          <div class="flex flex-col sm:flex-row sm:items-end gap-4 sm:gap-8">
-            <h2 class="text-3xl md:text-4xl font-extrabold tracking-tight">Avis clients · 5 étoiles.</h2>
-            <div class="flex items-center gap-1 mb-1">
-              <span class="star text-2xl">★★★★★</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <!-- Avis 1 -->
-          <div class="review-card bg-white rounded-2xl p-8 border border-gray-100">
-            <div class="flex items-start justify-between mb-6">
-              <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-full bg-black flex items-center justify-center text-white font-bold text-sm flex-shrink-0">
-                  MK
-                </div>
-                <div>
-                  <p class="font-bold text-sm tracking-tight">Marc K.</p>
-                  <p class="text-xs text-gray-400">Client vérifié Google</p>
-                </div>
-              </div>
-              <span class="star text-base">★★★★★</span>
-            </div>
-            <p class="text-gray-700 text-sm leading-relaxed">
-              "Intervention rapide suite à une panne électrique un dimanche soir.
-              Professionnel, efficace et tarif honnête. Le problème a été résolu en moins d'une heure.
-              Je recommande sans hésiter pour tout dépannage électrique !"
-            </p>
-            <div class="mt-6 pt-5 border-t border-gray-100 flex items-center gap-2 text-xs text-gray-400">
-              <svg class="w-3.5 h-3.5 text-emerald-500" fill="currentColor" viewBox="0 0 20 20">
-                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd"/>
-              </svg>
-              Avis vérifié · Dépannage électrique
-            </div>
-          </div>
-
-          <!-- Avis 2 -->
-          <div class="review-card bg-white rounded-2xl p-8 border border-gray-100">
-            <div class="flex items-start justify-between mb-6">
-              <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-full bg-gray-900 flex items-center justify-center text-white font-bold text-sm flex-shrink-0">
-                  SB
-                </div>
-                <div>
-                  <p class="font-bold text-sm tracking-tight">Sophie B.</p>
-                  <p class="text-xs text-gray-400">Client vérifié Google</p>
-                </div>
-              </div>
-              <span class="star text-base">★★★★★</span>
-            </div>
-            <p class="text-gray-700 text-sm leading-relaxed">
-              "Rénovation complète de notre salle de bain : plâtrerie, électricité et sanitaire.
-              Travail impeccable, délais respectés à la lettre et très bon contact.
-              Notre salle de bain est méconnaissable — exactement ce qu'on voulait !"
-            </p>
-            <div class="mt-6 pt-5 border-t border-gray-100 flex items-center gap-2 text-xs text-gray-400">
-              <svg class="w-3.5 h-3.5 text-emerald-500" fill="currentColor" viewBox="0 0 20 20">
-                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd"/>
-              </svg>
-              Avis vérifié · Rénovation salle de bain
-            </div>
-          </div>
-        </div>
-
-        <p class="text-center mt-10 text-sm text-gray-400 font-medium">
-          Tous nos avis sont disponibles sur Google Maps
-        </p>
-      </div>
-    </section>
-
-    <!-- ===== CTA & FORMULAIRE ===== -->
-    <section id="contact" class="section-divider py-24 md:py-32 px-6">
-      <div class="max-w-6xl mx-auto">
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
-          <!-- Left -->
-          <div>
-            <p class="text-xs font-semibold uppercase tracking-widest text-gray-400 mb-4">Devis gratuit</p>
-            <h2 class="text-3xl md:text-4xl font-extrabold tracking-tight mb-6">
-              Un projet ? <br />Parlons-en.
-            </h2>
-            <p class="text-gray-500 text-base leading-relaxed mb-10">
-              Décrivez-nous votre besoin. Nous vous répondons sous 24 heures avec
-              une estimation précise et sans engagement.
-            </p>
-
-            <div class="space-y-5">
-              <a href="tel:0614296528" class="flex items-center gap-4 group">
-                <div class="w-10 h-10 border border-gray-200 rounded-full flex items-center justify-center group-hover:border-black transition-colors">
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round"
-                      d="M3 5a2 2 0 012-2h2.28a2 2 0 011.897 1.368l.878 2.632a2 2 0 01-.45 2.109L8 11c1.137 2.274 3.726 4.863 6 6l1.89-1.605a2 2 0 012.11-.45l2.632.878A2 2 0 0122 17.72V20a2 2 0 01-2 2h-1C9.163 22 2 14.837 2 6V5z"/>
-                  </svg>
-                </div>
-                <div>
-                  <p class="text-xs text-gray-400 font-medium">Téléphone</p>
-                  <p class="text-sm font-semibold group-hover:underline">06 14 29 65 28</p>
-                </div>
-              </a>
-
-              <a href="mailto:energies.alsace@outlook.com" class="flex items-center gap-4 group">
-                <div class="w-10 h-10 border border-gray-200 rounded-full flex items-center justify-center group-hover:border-black transition-colors">
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round"
-                      d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"/>
-                  </svg>
-                </div>
-                <div>
-                  <p class="text-xs text-gray-400 font-medium">E-mail</p>
-                  <p class="text-sm font-semibold group-hover:underline">energies.alsace@outlook.com</p>
-                </div>
-              </a>
-
-              <div class="flex items-center gap-4">
-                <div class="w-10 h-10 border border-gray-200 rounded-full flex items-center justify-center">
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/>
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/>
-                  </svg>
-                </div>
-                <div>
-                  <p class="text-xs text-gray-400 font-medium">Adresse</p>
-                  <p class="text-sm font-semibold">10 rue des Oeillets<br/>67240 Bischwiller</p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Form -->
-          <div>
-            <form name="contact" method="POST" onsubmit="handleSubmit(event)" class="space-y-8">
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-8">
-                <div>
-                  <label class="block text-xs font-semibold text-gray-400 uppercase tracking-widest mb-2">Prénom</label>
-                  <input type="text" name="prenom" placeholder="Jean" required class="input-underline" />
-                </div>
-                <div>
-                  <label class="block text-xs font-semibold text-gray-400 uppercase tracking-widest mb-2">Nom</label>
-                  <input type="text" name="nom" placeholder="Dupont" required class="input-underline" />
-                </div>
-              </div>
-
-              <div>
-                <label class="block text-xs font-semibold text-gray-400 uppercase tracking-widest mb-2">Téléphone</label>
-                <input type="tel" name="telephone" placeholder="06 XX XX XX XX" required class="input-underline" />
-              </div>
-
-              <div>
-                <label class="block text-xs font-semibold text-gray-400 uppercase tracking-widest mb-2">Adresse e-mail</label>
-                <input type="email" name="email" placeholder="jean@exemple.fr" class="input-underline" />
-              </div>
-
-              <div>
-                <label class="block text-xs font-semibold text-gray-400 uppercase tracking-widest mb-2">Type de prestation</label>
-                <select name="prestation" class="input-underline cursor-pointer appearance-none">
-                  <option value="" disabled selected>Sélectionnez une prestation</option>
-                  <option value="electricite">Électricité (installation / mise aux normes)</option>
-                  <option value="vmc">Pose de VMC</option>
-                  <option value="depannage">Dépannage électrique (urgence)</option>
-                  <option value="renovation">Travaux de rénovation</option>
-                  <option value="platrerie">Plâtrerie</option>
-                  <option value="sanitaire">Sanitaire</option>
-                  <option value="autre">Autre</option>
-                </select>
-              </div>
-
-              <div>
-                <label class="block text-xs font-semibold text-gray-400 uppercase tracking-widest mb-2">Message (optionnel)</label>
-                <textarea name="message" rows="3" placeholder="Décrivez brièvement votre projet…" class="input-underline"></textarea>
-              </div>
-
-              <button type="submit"
-                class="btn-primary w-full flex items-center justify-center gap-2.5 px-8 py-4 rounded-full text-base font-semibold">
-                Envoyer ma demande de devis
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
-                </svg>
-              </button>
-              <p class="text-xs text-gray-400 text-center">Réponse garantie sous 24h · Aucun engagement</p>
-            </form>
-
-            <div id="form-success" class="hidden mt-8 p-6 border border-emerald-200 rounded-2xl bg-emerald-50 text-center">
-              <svg class="w-8 h-8 text-emerald-500 mx-auto mb-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
-              </svg>
-              <p class="font-bold text-emerald-800">Message envoyé avec succès !</p>
-              <p class="text-sm text-emerald-600 mt-1">Nous vous répondrons sous 24 heures.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- ===== FOOTER ===== -->
-  <footer class="section-divider py-12 px-6">
-    <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+<!-- ============ SERVICES ============ -->
+<section class="services sec" id="services">
+  <div class="wrap">
+    <div class="sec-head reveal">
       <div>
-        <p class="text-xl font-extrabold tracking-tight">Energies d'Alsace</p>
-        <p class="text-xs text-gray-400 mt-1">Électricité · Rénovation · 67240 Bischwiller</p>
+        <span class="eyebrow">Ce que je fais</span>
+        <h2 class="display">Services</h2>
       </div>
-      <div class="flex flex-col sm:flex-row gap-2 sm:gap-8 text-sm text-gray-400">
-        <a href="#services" class="hover:text-black transition-colors">Services</a>
-        <a href="#avis" class="hover:text-black transition-colors">Avis clients</a>
-        <a href="#contact" class="hover:text-black transition-colors">Contact</a>
-        <a href="tel:0614296528" class="hover:text-black transition-colors font-medium">06 14 29 65 28</a>
-      </div>
-      <p class="text-xs text-gray-300">© 2025 Energies d'Alsace · Tous droits réservés</p>
+      <p>De la prise qui ne répond plus à la rénovation complète d'une maison : chaque intervention est faite proprement, expliquée clairement et laissée nette.</p>
     </div>
-  </footer>
 
-  <!-- ===== WHATSAPP FLOATING ===== -->
-  <a href="https://wa.me/33614296528?text=Bonjour%2C%20je%20souhaite%20un%20devis%20pour%20une%20prestation."
-     target="_blank" rel="noopener noreferrer"
-     aria-label="Contacter Energies d'Alsace sur WhatsApp"
-     class="whatsapp-btn fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full flex items-center justify-center shadow-lg"
-     style="background-color: #25D366;">
-    <svg viewBox="0 0 32 32" class="w-7 h-7" xmlns="http://www.w3.org/2000/svg">
-      <path fill="#fff"
-        d="M16.003 2.667C8.636 2.667 2.667 8.635 2.667 16c0 2.355.63 4.658 1.826 6.676L2.667 29.333l6.844-1.795A13.27 13.27 0 0016.003 29.333C23.37 29.333 29.333 23.366 29.333 16S23.37 2.667 16.003 2.667zm0 2.4c6.04 0 10.93 4.892 10.93 10.933 0 6.04-4.89 10.933-10.93 10.933a10.894 10.894 0 01-5.527-1.5l-.396-.236-4.061 1.064 1.086-3.958-.258-.41a10.886 10.886 0 01-1.773-5.893C5.074 10.96 9.963 5.067 16.003 5.067zm-3.12 4.946c-.217 0-.57.08-.87.4-.3.32-1.14 1.113-1.14 2.716s1.167 3.15 1.33 3.367c.163.217 2.244 3.556 5.513 4.843 2.714 1.07 3.267.857 3.856.8.59-.057 1.9-.776 2.168-1.527.27-.75.27-1.394.188-1.528-.08-.133-.297-.213-.62-.373s-1.91-.943-2.207-1.05c-.296-.107-.51-.16-.727.16-.215.32-.838 1.05-.97 1.267-.134.217-.27.24-.59.08-.32-.16-1.35-.498-2.572-1.588-.95-.848-1.59-1.895-1.776-2.215-.186-.32-.02-.493.14-.652.145-.143.32-.373.48-.56.16-.186.213-.32.32-.533.107-.213.053-.4-.027-.56-.08-.16-.71-1.774-.98-2.43-.26-.633-.527-.546-.727-.556-.19-.01-.4-.013-.617-.013z"/>
-    </svg>
-  </a>
+    <div class="svc-list">
+      <article class="svc reveal" data-img="https://images.unsplash.com/photo-1682345262055-8f95f3c513ea?auto=format&fit=crop&w=700&q=80">
+        <span class="svc-num">01</span>
+        <h3>Installation</h3>
+        <p>Construction neuve, extension ou nouvelle pièce : câblage, prises, éclairage, tableau. Une installation pensée pour votre usage.</p>
+        <span class="svc-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </article>
+      <article class="svc reveal" data-img="https://images.unsplash.com/photo-1758101755915-462eddc23f57?auto=format&fit=crop&w=700&q=80">
+        <span class="svc-num">02</span>
+        <h3>Dépannage</h3>
+        <p>Disjoncteur qui saute, panne de courant, prise ou interrupteur hors service : recherche de la cause et réparation.</p>
+        <span class="svc-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </article>
+      <article class="svc reveal" data-img="https://images.unsplash.com/photo-1660330589693-99889d60181e?auto=format&fit=crop&w=700&q=80">
+        <span class="svc-num">03</span>
+        <h3>Rénovation</h3>
+        <p>Remise à neuf d'une installation ancienne, pièce par pièce ou maison entière, en limitant les saignées et la poussière.</p>
+        <span class="svc-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </article>
+      <article class="svc reveal" data-img="https://images.unsplash.com/photo-1544724569-5f546fd6f2b5?auto=format&fit=crop&w=700&q=80">
+        <span class="svc-num">04</span>
+        <h3>Tableaux &amp; sécurité</h3>
+        <p>Remplacement de tableau, différentiels, mise à la terre : une installation plus sûre pour votre famille.</p>
+        <span class="svc-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </article>
+      <article class="svc reveal" data-img="https://images.unsplash.com/photo-1717281234297-3def5ae3eee1?auto=format&fit=crop&w=700&q=80">
+        <span class="svc-num">05</span>
+        <h3>Peinture</h3>
+        <p>Après les travaux électriques, je reprends les murs et plafonds. Un seul intervenant, un chantier rendu fini.</p>
+        <span class="svc-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </article>
+    </div>
+  </div>
+  <div class="svc-preview" id="svcPreview"><img src="" alt=""></div>
+</section>
 
-  <script>
-    if (history.scrollRestoration) history.scrollRestoration = 'manual';
-    window.scrollTo(0, 0);
+<!-- ============ L'ARTISAN ============ -->
+<section class="split" id="artisan">
+  <div class="split-img">
+    <img src="https://images.unsplash.com/photo-1758101755915-462eddc23f57?auto=format&fit=crop&w=1600&q=80" alt="Électricien testant un tableau électrique au multimètre" loading="lazy">
+    <span class="tag">Basé à Magné (79)</span>
+  </div>
+  <div class="split-txt reveal">
+    <span class="eyebrow">L'artisan</span>
+    <h2 class="display">Un nom, un numéro, un interlocuteur.</h2>
+    <p>Elec Home S.R., c'est Rudzik Safarian. Quand vous appelez, c'est lui qui répond, lui qui vient voir, lui qui fait le travail.</p>
+    <p>Électricité et peinture réunies : pas besoin de coordonner plusieurs corps de métier pour une pièce à refaire.</p>
+    <div class="facts">
+      <div class="fact"><b>Électricité</b><span>Installation, dépannage, rénovation</span></div>
+      <div class="fact"><b>Peinture</b><span>Finitions murs &amp; plafonds</span></div>
+    </div>
+  </div>
+</section>
 
-    function handleSubmit(e) {
-      e.preventDefault();
-      const form = e.target;
-      const btn = form.querySelector('button[type="submit"]');
-      btn.disabled = true;
-      btn.textContent = 'Envoi en cours…';
-      setTimeout(() => {
-        form.style.display = 'none';
-        document.getElementById('form-success').classList.remove('hidden');
-      }, 1200);
-    }
-  </script>
+<!-- ============ MÉTHODE ============ -->
+<section class="method sec" id="methode">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <span class="eyebrow">Comment ça se passe</span>
+        <h2 class="display">Méthode</h2>
+      </div>
+      <p>Pas de surprise : vous savez ce qui va être fait, combien ça coûte et quand ce sera terminé.</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><div class="step-n">01</div><h3>Vous appelez</h3><p>Par téléphone, WhatsApp ou e-mail. Vous décrivez le besoin ou la panne.</p></div>
+      <div class="step reveal"><div class="step-n">02</div><h3>Visite</h3><p>Je viens constater sur place et je vous explique ce que je vois.</p></div>
+      <div class="step reveal"><div class="step-n">03</div><h3>Devis clair</h3><p>Un devis détaillé, ligne par ligne, avant tout démarrage.</p></div>
+      <div class="step reveal"><div class="step-n">04</div><h3>Chantier propre</h3><p>Travaux réalisés, testés, expliqués. Le chantier est laissé net.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GALERIE ============ -->
+<div class="gallery" aria-label="Photos d'illustration">
+  <div class="g g1"><img src="https://images.unsplash.com/photo-1660330589693-99889d60181e?auto=format&fit=crop&w=1400&q=80" alt="Intervention au tournevis sur un tableau électrique" loading="lazy"></div>
+  <div class="g g2"><img src="https://images.unsplash.com/photo-1635335874521-7987db781153?auto=format&fit=crop&w=800&q=80" alt="Câbles raccordés dans un boîtier" loading="lazy"></div>
+  <div class="g g3"><img src="https://images.unsplash.com/photo-1682345262055-8f95f3c513ea?auto=format&fit=crop&w=800&q=80" alt="Préparation de fils électriques" loading="lazy"></div>
+  <div class="g g4"><img src="https://images.unsplash.com/photo-1693985120993-e9b203ce7631?auto=format&fit=crop&w=1400&q=80" alt="Peinture d'un mur au rouleau" loading="lazy"></div>
+</div>
+
+<!-- ============ ZONE ============ -->
+<section class="zone sec" id="zone">
+  <div class="wrap zone-grid">
+    <div class="reveal">
+      <span class="eyebrow">Zone d'intervention</span>
+      <h2 class="display" style="font-size:clamp(40px,6vw,96px);margin-top:18px">Niort &amp; le Marais.</h2>
+      <p style="color:var(--muted);font-size:17px;max-width:460px;margin-top:26px">Basé à Magné, j'interviens à Niort et dans les communes voisines. Vous êtes un peu plus loin ? Appelez, on en parle.</p>
+      <ul class="towns">
+        <li>Magné</li><li>Niort</li><li>Coulon</li><li>Bessines</li><li>Sansais</li><li>Saint-Liguaire</li><li>Aiffres</li><li>Chauray</li><li>Le Vanneau-Irleau</li>
+      </ul>
+    </div>
+    <div class="map reveal">
+      <iframe title="Localisation Elec Home S.R. à Magné" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+        src="https://maps.google.com/maps?q=378%20avenue%20du%20Marais%20Poitevin%2C%2079460%20Magn%C3%A9&z=12&output=embed"></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="contact sec" id="contact">
+  <div class="wrap contact-grid">
+    <div class="reveal">
+      <span class="eyebrow">Contact</span>
+      <h2 class="display">Un projet ? Une panne ?</h2>
+      <a href="tel:+33766704409" class="big-phone">07 66 70 44 09</a>
+      <div class="c-lines">
+        <a href="mailto:elec.home.sr@gmail.com">elec.home.sr@gmail.com</a>
+        <span>378 avenue du Marais Poitevin, 79460 Magné</span>
+      </div>
+      <div class="socials">
+        <a href="https://wa.me/33766704409" aria-label="WhatsApp" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.3z"/></svg>
+        </a>
+        <!-- TODO : remplacer # par les vraies URL Facebook / Instagram -->
+        <a href="#" aria-label="Facebook">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8V6.3c0-.8.2-1.3 1.4-1.3H17V2h-2.6C11.3 2 10 3.6 10 6.1V8H8v3h2v11h4V11h2.7l.3-3H14z"/></svg>
+        </a>
+        <a href="#" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <form id="quoteForm" class="reveal" novalidate>
+      <h3>Demande de devis</h3>
+      <div class="row2">
+        <div class="field"><label for="f-name">Nom</label><input id="f-name" name="nom" required autocomplete="name"></div>
+        <div class="field"><label for="f-tel">Téléphone</label><input id="f-tel" name="tel" type="tel" required autocomplete="tel"></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label for="f-city">Commune</label><input id="f-city" name="commune" autocomplete="address-level2"></div>
+        <div class="field">
+          <label for="f-type">Besoin</label>
+          <select id="f-type" name="besoin">
+            <option>Dépannage</option><option>Installation</option><option>Rénovation</option><option>Tableau / mise en sécurité</option><option>Peinture</option><option>Autre</option>
+          </select>
+        </div>
+      </div>
+      <div class="field"><label for="f-msg">Votre message</label><textarea id="f-msg" name="message" placeholder="Décrivez en quelques mots…"></textarea></div>
+      <button type="submit" class="btn btn-orange">Envoyer la demande
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </button>
+      <p class="form-note">Le formulaire ouvre votre messagerie avec la demande pré-remplie.</p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ PIED DE PAGE ============ -->
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="display foot-word">Elec Home</div>
+      <a href="#top" class="btn btn-ghost">Haut de page ↑</a>
+    </div>
+    <div class="foot-bot">
+      <span>© <span id="year"></span> Elec Home S.R. — Rudzik Safarian · Magné (79)</span>
+      <!-- TODO : créer la page mentions légales (SIRET, assurance, hébergeur) -->
+      <span><a href="#">Mentions légales</a> · Photos : Unsplash</span>
+    </div>
+  </div>
+</footer>
+
+<a href="tel:+33766704409" class="call-fab" aria-label="Appeler Elec Home S.R.">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg>
+</a>
+
+<script>
+  // En-tête au défilement
+  const header = document.getElementById('header');
+  const onScroll = () => header.classList.toggle('scrolled', window.scrollY > window.innerHeight*0.6);
+  window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+  // Diaporama du hero
+  const slides=[...document.querySelectorAll('.slide')], dots=[...document.querySelectorAll('.dots button')];
+  let cur=0, timer;
+  const go=i=>{slides[cur].classList.remove('on');dots[cur].classList.remove('on');cur=i;slides[cur].classList.add('on');dots[cur].classList.add('on')};
+  const play=()=>{clearInterval(timer);if(!matchMedia('(prefers-reduced-motion:reduce)').matches)timer=setInterval(()=>go((cur+1)%slides.length),6000)};
+  dots.forEach((d,i)=>d.addEventListener('click',()=>{go(i);play()}));
+  play();
+
+  // Menu mobile
+  const burger = document.getElementById('burger'), nav = document.getElementById('nav');
+  burger.addEventListener('click', () => {
+    const open = nav.classList.toggle('open');
+    burger.classList.toggle('open', open);
+    burger.setAttribute('aria-expanded', open);
+  });
+  nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    nav.classList.remove('open'); burger.classList.remove('open'); burger.setAttribute('aria-expanded', false);
+  }));
+
+  // Apparition au défilement
+  const io = new IntersectionObserver(entries => entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }), {threshold:.15, rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.reveal').forEach((el, i) => { el.style.transitionDelay = (i % 4) * 80 + 'ms'; io.observe(el); });
+
+  // Aperçu photo qui suit la souris sur les services (desktop)
+  const preview = document.getElementById('svcPreview'), pImg = preview.querySelector('img');
+  if (matchMedia('(hover:hover)').matches) {
+    document.querySelectorAll('.svc').forEach(s => {
+      s.addEventListener('mouseenter', () => { pImg.src = s.dataset.img; preview.classList.add('on'); });
+      s.addEventListener('mouseleave', () => preview.classList.remove('on'));
+      s.addEventListener('mousemove', e => { preview.style.left = e.clientX + 'px'; preview.style.top = e.clientY + 'px'; });
+    });
+  }
+
+  // Formulaire → e-mail pré-rempli (à remplacer par Formspree / Web3Forms en production)
+  document.getElementById('quoteForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const f = e.target;
+    if (!f.nom.value.trim() || !f.tel.value.trim()) { (f.nom.value.trim() ? f.tel : f.nom).focus(); return; }
+    const body = `Nom : ${f.nom.value}\nTéléphone : ${f.tel.value}\nCommune : ${f.commune.value}\nBesoin : ${f.besoin.value}\n\n${f.message.value}`;
+    location.href = `mailto:elec.home.sr@gmail.com?subject=${encodeURIComponent('Demande de devis — ' + f.besoin.value)}&body=${encodeURIComponent(body)}`;
+  });
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
 </body>
 </html>
