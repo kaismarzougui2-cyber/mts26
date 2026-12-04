@@ -12,30 +12,36 @@ Le point de départ est `index.html` : HTML, CSS et JS dans un seul fichier, san
 
 ## Charte graphique (à respecter)
 
-> Révisée à la demande du client : la direction pétrole/orange d'origine a été
-> remplacée par une palette marine / blanc / doré, reprise d'un site de
-> référence fourni par le client.
+> Révisée à la demande du client : la mise en page reprend un site de référence
+> qu'il a fourni (marine + blanc + accent chaud), mais l'accent reste
+> l'**orange de la carte de visite**, pas le jaune de la référence.
+> Le fond pétrole d'origine a laissé place au marine et à une dominante claire.
 
 | Rôle | Couleur |
 |---|---|
 | Marine profond (rail, pied de page, cartes sombres) | `#0E1F3D` |
 | Marine (cartes de la méthode) | `#152A4F` |
 | Marine clair (survol, filets) | `#1E3A68`, `#2B4C80` |
-| Accent doré | `#FFC62B` |
-| Doré foncé (filets sur fond clair) | `#C99700` |
+| Accent orange (carte de visite) | `#F5821F` |
+| Orange clair (survol) | `#FF9A3C` |
+| Orange foncé (filets et puces sur fond clair) | `#C9620C` |
 | Fond principal | `#FFFFFF` |
 | Surfaces claires (cartes, puces) | `#F2F6FA`, `#E3EBF4` |
 | Texte | `#0E1F3D` (titres), `#50637F` (courant) |
 
+Jetons CSS correspondants : `--orange`, `--orange-soft`, `--orange-deep`.
+
 - Titres : **Plus Jakarta Sans**, gras, casse normale (pas de majuscules), `letter-spacing` négatif.
 - Texte : **Manrope**. Archivo n'est conservé que pour le bandeau défilant.
-- Logo : toit de maison blanc avec fenêtre et éclair **doré** `#FFC62B` (SVG dans le rail et la barre mobile).
-  ⚠️ La carte de visite d'origine a l'éclair en orange `#F5821F` — à faire trancher par le client.
+- Logo : toit de maison blanc avec fenêtre et éclair **orange** `#F5821F`, comme la carte de
+  visite (SVG dans le rail et la barre mobile).
+- L'orange est réservé aux formes pleines et aux fonds sombres. Sur fond blanc, utiliser
+  `--orange-deep` pour le texte et les filets, sinon le contraste ne passe pas.
 
 ## Direction artistique : à garder
 - Dominante **claire** : fond blanc, cartes gris-bleu pâle, bandes marine pour le contraste.
-  Rythme des sections : hero sombre → bandeau doré → artisan clair → services clairs →
-  méthode marine → galerie/zone clairs → contact doré → pied de page marine.
+  Rythme des sections : hero sombre → bandeau orange → artisan clair → services clairs →
+  méthode marine → galerie/zone clairs → contact orange → pied de page marine.
 - Coins arrondis (18px / 26px), boutons en pilule, ombres très douces sur les cartes au survol.
 - Sections numérotées `[01]`, `[02]`… listes à puces avec filets de séparation.
 - **Pas de clichés générés par IA** : pas de dégradés violets, pas de blobs, pas d'emojis,
@@ -44,7 +50,7 @@ Le point de départ est `index.html` : HTML, CSS et JS dans un seul fichier, san
   à gauche et en bas, diaporama de 4 photos, indicateurs verticaux à droite (horizontaux en bas
   à gauche sur mobile).
 - Navigation : rail vertical fixe à gauche (≥ 1100px) avec libellés pivotés et section active en
-  doré ; barre flottante + menu burger en dessous.
+  orange ; barre flottante + menu burger en dessous.
 - Animations sobres uniquement. Respecter `prefers-reduced-motion`.
 
 ## Pièges connus (déjà corrigés — ne pas réintroduire)
