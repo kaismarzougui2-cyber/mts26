@@ -69,6 +69,13 @@ Jetons CSS correspondants : `--orange`, `--orange-soft`, `--orange-deep`.
   sur les éléments de texte et `overflow-x: clip` sur `html`.
 - Le contenu du hero doit réserver un `padding-top` suffisant : en alignement bas, il passait
   sous la barre flottante sur mobile et le kicker était coupé.
+- Hauteur du hero : ni `100vh` ni `100svh` ni `100dvh` ne suffisent sur Safari iOS — la section
+  suivante réapparaissait sous le hero au chargement. La hauteur visible est calculée en JS
+  depuis `window.innerHeight`, écrite dans `--vph` par le script de l'en-tête, et `.hero` empile
+  `100vh` → `100dvh` → `var(--vph)` en repli. Ce script doit rester **dans le `<head>`**, sinon
+  le hero est redimensionné après le premier rendu et l'utilisateur voit un saut.
+  Le gestionnaire `resize` ignore volontairement les écarts de moins de 120 px sur écran tactile :
+  ce sont les replis de la barre d'adresse pendant le défilement, et y réagir ferait sauter le hero.
 - Vérifier après chaque changement de mise en page que `document.documentElement.scrollWidth`
   est égal à la largeur du viewport en 390 / 820 / 1440 px.
 

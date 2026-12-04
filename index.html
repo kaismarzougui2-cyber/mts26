@@ -3,6 +3,28 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+
+<script>
+/* Hauteur visible réelle de l'écran, écrite dans --vph et utilisée par .hero.
+   Placé ici, et non en fin de page, pour s'appliquer avant le premier rendu.
+   Sur mobile, la barre d'adresse qui se replie pendant le défilement modifie
+   innerHeight de quelques dizaines de pixels : on ignore ces écarts, sinon le
+   hero se redimensionnerait en cours de lecture. La rotation, elle, est prise
+   en compte. */
+(function () {
+  var root = document.documentElement, last = 0;
+  function apply() { root.style.setProperty('--vph', window.innerHeight + 'px'); last = window.innerHeight; }
+  function onResize() {
+    var tactile = window.matchMedia('(hover:none)').matches;
+    if (tactile && Math.abs(window.innerHeight - last) < 120) return;
+    apply();
+  }
+  apply();
+  window.addEventListener('resize', onResize);
+  window.addEventListener('orientationchange', function () { setTimeout(function () { last = 0; apply(); }, 300); });
+})();
+</script>
+
 <title>Elec Home S.R. — Électricien à Magné (79) · Installation, dépannage, rénovation</title>
 <meta name="description" content="Elec Home S.R., électricité générale et peinture à Magné (Deux-Sèvres). Installation, dépannage, rénovation électrique et mise en sécurité. Rudzik Safarian — 07 66 70 44 09.">
 <meta name="theme-color" content="#0E1F3D">
@@ -123,10 +145,12 @@
   .mnav .m-cta{background:var(--orange);color:var(--navy-900);border-radius:12px;padding:14px;text-align:center;margin-top:4px}
 
   /* ---------- Hero plein écran ---------- */
-  /* 100dvh suit la hauteur réellement visible : avec 100svh, Safari iOS réserve la place
-     d'une barre d'adresse dépliée alors qu'elle est compacte au chargement, et la section
-     suivante apparaissait sous le hero. 100vh sert de repli aux navigateurs sans dvh. */
-  .hero{position:relative;min-height:100vh;min-height:100dvh;overflow:hidden;isolation:isolate;display:flex;align-items:flex-end;padding-block:140px clamp(90px,14vh,130px);background:var(--navy-900);color:var(--paper)}
+  /* Hauteur du hero = hauteur réellement visible de l'écran.
+     Trois paliers, du moins au plus fiable : 100vh (vieux navigateurs), 100dvh, puis --vph
+     que le script de l'en-tête calcule depuis window.innerHeight. Safari iOS résout mal
+     dvh au chargement et la section suivante apparaissait sous le hero ; innerHeight, lui,
+     donne toujours la hauteur visible exacte, barre d'adresse comprise. */
+  .hero{position:relative;min-height:100vh;min-height:100dvh;min-height:var(--vph,100dvh);overflow:hidden;isolation:isolate;display:flex;align-items:flex-end;padding-block:140px clamp(90px,14vh,130px);background:var(--navy-900);color:var(--paper)}
   .slide{position:absolute;inset:0;z-index:-2;opacity:0;transition:opacity 1.4s var(--ease)}
   .slide.on{opacity:1}
   .slide img{width:100%;height:100%;object-fit:cover;transform:scale(1.06);transition:transform 7s linear}
