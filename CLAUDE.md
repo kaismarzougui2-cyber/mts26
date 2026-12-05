@@ -1,7 +1,52 @@
 # Elec Home S.R. — site vitrine
 
 Site one-page pour **Elec Home S.R.**, électricien et peintre à Magné (79).
-Le point de départ est `index.html` : HTML, CSS et JS dans un seul fichier, sans framework ni build.
+Sans framework. Le contenu est éditable par le client via **Pages CMS**.
+
+## Architecture
+
+| Fichier | Rôle |
+|---|---|
+| `content/site.json` | **Tous** les textes et photos. C'est ce que le CMS modifie. |
+| `src/template.html` | La mise en page : HTML, CSS et JS, avec des marqueurs `{{ }}`. |
+| `build.js` | Assemble les deux et écrit `index.html`. Aucune dépendance. |
+| `index.html` | **Généré — ne jamais modifier à la main**, il est écrasé à chaque build. |
+| `.pages.yml` | Décrit au CMS les champs éditables. |
+| `img/` | Bibliothèque média du CMS. Les photos téléversées atterrissent ici. |
+
+Modifier un texte ou une photo → `content/site.json` (ou le CMS).
+Modifier la mise en page → `src/template.html`, puis `node build.js`.
+
+Pourquoi un générateur plutôt que du JavaScript côté visiteur : le contenu modifié
+doit se retrouver dans le HTML servi, sinon Google continue d'indexer l'ancien texte.
+Vercel relance `node build.js` à chaque déploiement (`vercel.json`), donc la page
+publiée est toujours à jour **et** toujours statique.
+
+### Le gabarit
+
+`build.js` embarque un mini moteur, volontairement minimal :
+
+- `{{ chemin.vers.valeur }}` insère la valeur, caractères HTML échappés ;
+- `{{& chemin }}` insère sans échapper, quand du HTML est voulu ;
+- `{{# liste }} … {{/ liste }}` répète le bloc, `{{ . }}` désignant l'élément courant
+  pour une liste de textes.
+
+Les boucles s'imbriquent tant que les noms diffèrent. Le build **échoue** (code 1)
+si une valeur manque ou si un marqueur subsiste : Vercel refuse alors de déployer
+plutôt que de publier une page trouée.
+
+### Règles à respecter en modifiant le gabarit
+
+- Tout ce qui est répété vient d'une liste du CMS : le nombre de photos, de prestations,
+  d'étapes, de blocs dépliants et de communes doit rester libre. Ne pas réintroduire de
+  classe indexée (`.g1`, `.g4`…) ni de `class="on"` écrit en dur — la galerie se met en
+  page avec `:nth-child()`, et la première diapositive comme le premier bloc dépliant
+  sont activés par le JavaScript.
+- `.pages.yml` doit couvrir **toutes** les clés de `content/site.json`. Ajouter une clé
+  sans ajouter son champ la rendrait invisible, et un enregistrement depuis le CMS
+  pourrait l'effacer (`settings.content.merge: true` sert de filet, pas d'excuse).
+- Les chemins d'images sont absolus (`/img/...`), conformément à `media.output`.
+  La prévisualisation passe donc par un serveur local, pas par un double-clic sur le fichier.
 
 ## Infos client (source : carte de visite)
 - Artisan : **Rudzik Safarian**
@@ -103,4 +148,20 @@ Priorité : les remplacer par de **vraies photos de chantiers de Rudzik** dès q
 9. [ ] Lighthouse : viser ≥ 95 en performance, accessibilité et SEO sur mobile.
 
 ## Commandes
-Aucun build. Pour prévisualiser : `npx serve .` ou ouvrir `index.html`.
+
+```bash
+node build.js     # régénère index.html depuis le contenu et le gabarit
+npm run dev       # régénère puis sert le site sur un port local
+```
+
+Prévisualiser avec un serveur local (`npm run dev`, ou `python3 -m http.server`),
+pas en ouvrant `index.html` directement : les images sont en chemin absolu.
+
+## Le CMS côté client
+
+Le client édite sur **app.pagescms.org**, connecté au dépôt GitHub. Chaque
+enregistrement crée un commit, que Vercel déploie automatiquement. Il lui faut
+un compte GitHub avec accès au dépôt.
+
+Après un changement de structure dans `content/site.json`, toujours relancer
+`node build.js` et vérifier que la page se construit encore avant de pousser.

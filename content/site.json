@@ -1,0 +1,232 @@
+{
+  "seo": {
+    "titre_onglet": "Elec Home S.R. — Électricien à Magné (79) · Installation, dépannage, rénovation",
+    "description": "Elec Home S.R., électricité générale et peinture à Magné (Deux-Sèvres). Installation, dépannage, rénovation électrique et mise en sécurité. Rudzik Safarian — 07 66 70 44 09."
+  },
+
+  "entreprise": {
+    "nom": "Elec Home S.R.",
+    "metiers": "Électricien · Peintre",
+    "artisan": "Rudzik Safarian",
+    "telephone": "07 66 70 44 09",
+    "telephone_lien": "+33766704409",
+    "whatsapp_lien": "33766704409",
+    "email": "elec.home.sr@gmail.com",
+    "adresse_rue": "378 avenue du Marais Poitevin",
+    "adresse_code_postal": "79460",
+    "adresse_ville": "Magné",
+    "adresse_departement": "Deux-Sèvres",
+    "adresse_courte": "378 av. du Marais Poitevin, 79460 Magné",
+    "zone_desservie": "Niort et alentours, Deux-Sèvres"
+  },
+
+  "navigation": {
+    "accueil": "Accueil",
+    "artisan": "L'artisan",
+    "services": "Services",
+    "methode": "Méthode",
+    "zone": "Zone",
+    "contact": "Contact",
+    "devis": "Demander un devis"
+  },
+
+  "hero": {
+    "surtitre": "Électricien à Magné · Deux-Sèvres",
+    "titre_ligne1": "Votre installation,",
+    "titre_ligne2": "entre de",
+    "titre_accent": "bonnes mains.",
+    "texte": "je m'occupe de l'installation, du dépannage et de la rénovation électrique de votre maison, puis des finitions en peinture. Un seul artisan, de la première visite au chantier terminé.",
+    "bouton": "Demander un devis",
+    "photo_principale": {
+      "image": "/img/hero-electricien.jpg",
+      "description": "Électricien au casque orange câblant un tableau électrique",
+      "miroir": "flip"
+    },
+    "photos_suivantes": [
+      {
+        "image": "https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=2400&q=80",
+        "description": "Électricien casqué intervenant sur un tableau électrique"
+      },
+      {
+        "image": "https://images.unsplash.com/photo-1758101755915-462eddc23f57?auto=format&fit=crop&w=2400&q=80",
+        "description": "Test d'un tableau électrique au multimètre"
+      },
+      {
+        "image": "https://images.unsplash.com/photo-1621905252507-b35492cc74b4?auto=format&fit=crop&w=2400&q=80",
+        "description": "Électricien en tenue de chantier devant un coffret"
+      }
+    ]
+  },
+
+  "artisan": {
+    "surtitre": "L'artisan",
+    "titre_ligne1": "Un nom, un numéro,",
+    "titre_ligne2": "un interlocuteur.",
+    "intro": "Elec Home S.R., c'est Rudzik Safarian. Quand vous appelez, c'est lui qui répond, lui qui vient voir, lui qui fait le travail.",
+    "reperes": [
+      { "titre": "Électricité & peinture", "detail": "Deux métiers, un seul artisan" },
+      { "titre": "Magné (79)", "detail": "Niort et communes voisines" },
+      { "titre": "Devis détaillé", "detail": "Ligne par ligne, avant de commencer" },
+      { "titre": "Chantier rendu net", "detail": "Travaux testés et expliqués" }
+    ],
+    "photo": "https://images.unsplash.com/photo-1758101755915-462eddc23f57?auto=format&fit=crop&w=1600&q=80",
+    "photo_description": "Électricien testant un tableau électrique au multimètre",
+    "badge": "Basé à Magné (79)",
+    "blocs": [
+      {
+        "titre": "Ma façon de travailler",
+        "texte": "Je viens voir sur place avant de chiffrer quoi que ce soit. Vous recevez un devis détaillé, et rien ne démarre tant que vous ne l'avez pas validé. Sur le chantier, je travaille proprement : protections, aspirateur, et la pièce est rendue en état."
+      },
+      {
+        "titre": "Deux métiers, un seul artisan",
+        "texte": "Électricité et peinture réunies : pas besoin de coordonner plusieurs corps de métier pour une pièce à refaire. Je passe les câbles, je rebouche, je peins. Vous n'avez qu'un seul numéro à appeler et qu'une seule personne à qui parler."
+      },
+      {
+        "titre": "Du premier appel au chantier fini",
+        "texte": "Pas d'intermédiaire, pas de sous-traitance surprise. Celui qui répond au téléphone est celui qui vient, celui qui fait le devis et celui qui tient le tournevis. Quand j'ai fini, je vous explique ce qui a été fait et je teste l'installation devant vous."
+      }
+    ],
+    "bouton": "Parler de votre projet"
+  },
+
+  "services": {
+    "surtitre": "Ce que je fais",
+    "titre_ligne1": "Mes prestations",
+    "titre_ligne2": "d'électricien.",
+    "intro": "De la prise qui ne répond plus à la rénovation complète d'une maison : chaque intervention est faite proprement, expliquée clairement et laissée nette.",
+    "bouton": "Demander un devis",
+    "liste": [
+      {
+        "numero": "[01]",
+        "titre": "Installation",
+        "texte": "Construction neuve, extension ou nouvelle pièce : une installation pensée pour votre usage réel, pas pour le minimum réglementaire.",
+        "points": [
+          "Câblage complet, prises et points lumineux",
+          "Pose et raccordement du tableau",
+          "Éclairage intérieur et extérieur"
+        ],
+        "image": "https://images.unsplash.com/photo-1682345262055-8f95f3c513ea?auto=format&fit=crop&w=1000&q=80",
+        "image_description": "Préparation de fils électriques"
+      },
+      {
+        "numero": "[02]",
+        "titre": "Dépannage",
+        "texte": "Disjoncteur qui saute, panne de courant, prise hors service : je cherche la cause avant de remplacer quoi que ce soit.",
+        "points": [
+          "Recherche de panne et diagnostic",
+          "Prises, interrupteurs, circuits défectueux",
+          "Réparation expliquée et testée"
+        ],
+        "image": "https://images.unsplash.com/photo-1758101755915-462eddc23f57?auto=format&fit=crop&w=1000&q=80",
+        "image_description": "Test d'un tableau électrique au multimètre"
+      },
+      {
+        "numero": "[03]",
+        "titre": "Rénovation",
+        "texte": "Remise à neuf d'une installation ancienne, pièce par pièce ou maison entière, en limitant les saignées et la poussière.",
+        "points": [
+          "Remplacement de câblage vétuste",
+          "Travaux par étapes, pièce par pièce",
+          "Reprise des murs après passage"
+        ],
+        "image": "https://images.unsplash.com/photo-1660330589693-99889d60181e?auto=format&fit=crop&w=1000&q=80",
+        "image_description": "Intervention au tournevis sur un tableau électrique"
+      },
+      {
+        "numero": "[04]",
+        "titre": "Tableaux & sécurité",
+        "texte": "Remplacement de tableau, différentiels, mise à la terre : une installation plus sûre pour votre famille.",
+        "points": [
+          "Remplacement de tableau complet",
+          "Différentiels et protections",
+          "Mise à la terre et vérifications"
+        ],
+        "image": "https://images.unsplash.com/photo-1544724569-5f546fd6f2b5?auto=format&fit=crop&w=1000&q=80",
+        "image_description": "Tableau électrique ouvert en cours de câblage"
+      }
+    ],
+    "large": {
+      "numero": "[05]",
+      "titre": "Peinture & finitions",
+      "texte": "Après les travaux électriques, je reprends les murs et les plafonds. Un seul intervenant, un chantier rendu vraiment fini — pas un trou à reboucher derrière moi.",
+      "points": [
+        "Rebouchage et reprise après saignées",
+        "Peinture murs et plafonds",
+        "Protection du mobilier et nettoyage"
+      ],
+      "image": "https://images.unsplash.com/photo-1693985120993-e9b203ce7631?auto=format&fit=crop&w=1400&q=80",
+      "image_description": "Peinture d'un mur au rouleau"
+    }
+  },
+
+  "methode": {
+    "surtitre": "Comment ça se passe",
+    "titre_ligne1": "Une méthode",
+    "titre_ligne2": "sans surprise.",
+    "intro": "Vous savez ce qui va être fait, combien ça coûte et quand ce sera terminé.",
+    "etapes": [
+      { "numero": "[01]", "titre": "Vous appelez", "texte": "Par téléphone, WhatsApp ou e-mail. Vous décrivez le besoin ou la panne." },
+      { "numero": "[02]", "titre": "Visite", "texte": "Je viens constater sur place et je vous explique ce que je vois." },
+      { "numero": "[03]", "titre": "Devis clair", "texte": "Un devis détaillé, ligne par ligne, avant tout démarrage." },
+      { "numero": "[04]", "titre": "Chantier propre", "texte": "Travaux réalisés, testés, expliqués. Le chantier est laissé net." }
+    ]
+  },
+
+  "galerie": [
+    {
+      "image": "https://images.unsplash.com/photo-1660330589693-99889d60181e?auto=format&fit=crop&w=1400&q=80",
+      "description": "Intervention au tournevis sur un tableau électrique"
+    },
+    {
+      "image": "https://images.unsplash.com/photo-1635335874521-7987db781153?auto=format&fit=crop&w=800&q=80",
+      "description": "Câbles raccordés dans un boîtier"
+    },
+    {
+      "image": "https://images.unsplash.com/photo-1682345262055-8f95f3c513ea?auto=format&fit=crop&w=800&q=80",
+      "description": "Préparation de fils électriques"
+    },
+    {
+      "image": "https://images.unsplash.com/photo-1693985120993-e9b203ce7631?auto=format&fit=crop&w=1400&q=80",
+      "description": "Peinture d'un mur au rouleau"
+    }
+  ],
+
+  "zone": {
+    "surtitre": "Zone d'intervention",
+    "titre": "Niort & le Marais.",
+    "texte": "Basé à Magné, j'interviens à Niort et dans les communes voisines. Vous êtes un peu plus loin ? Appelez, on en parle.",
+    "communes": [
+      "Magné", "Niort", "Coulon", "Bessines", "Sansais",
+      "Saint-Liguaire", "Aiffres", "Chauray", "Le Vanneau-Irleau"
+    ]
+  },
+
+  "contact": {
+    "surtitre": "Contact",
+    "titre": "Un projet ? Une panne ?",
+    "facebook": "#",
+    "instagram": "#",
+    "formulaire": {
+      "titre": "Demande de devis",
+      "label_nom": "Nom",
+      "label_telephone": "Téléphone",
+      "label_commune": "Commune",
+      "label_besoin": "Besoin",
+      "label_message": "Votre message",
+      "exemple_message": "Décrivez en quelques mots…",
+      "besoins": [
+        "Dépannage", "Installation", "Rénovation",
+        "Tableau / mise en sécurité", "Peinture", "Autre"
+      ],
+      "bouton": "Envoyer la demande",
+      "note": "Le formulaire ouvre votre messagerie avec la demande pré-remplie."
+    }
+  },
+
+  "pied": {
+    "mot": "Elec Home",
+    "haut_de_page": "Haut de page ↑",
+    "mentions": "Mentions légales",
+    "credit_photos": "Photos : Unsplash"
+  }
+}

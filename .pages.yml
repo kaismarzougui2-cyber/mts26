@@ -1,0 +1,448 @@
+# Configuration de Pages CMS — https://pagescms.org
+#
+# Décrit ce que le client peut modifier depuis l'interface d'administration.
+# Chaque enregistrement écrit dans content/site.json et déclenche un nouveau
+# déploiement : le HTML est régénéré par build.js, donc les textes modifiés
+# se retrouvent bien dans la page servie à Google.
+#
+# Les champs listés ici doivent couvrir toutes les clés de content/site.json.
+# settings.content.merge garde par sécurité celles qui ne le seraient pas.
+
+media:
+  input: img
+  output: /img
+  categories: [image]
+
+settings:
+  content:
+    merge: true
+
+content:
+  - name: site
+    label: Contenu du site
+    type: file
+    path: content/site.json
+    # Le fichier est unique : on ne peut ni le créer, ni le renommer, ni le supprimer.
+    operations: false
+    fields:
+      # ---------------------------------------------------------------
+      - name: seo
+        label: Référencement Google
+        description: Ce que Google affiche dans ses résultats de recherche.
+        fields:
+          - name: titre_onglet
+            label: Titre de la page
+            type: string
+            required: true
+            description: Visible dans l'onglet du navigateur et comme titre dans Google. Environ 60 caractères.
+          - name: description
+            label: Description
+            type: text
+            required: true
+            description: Le court texte affiché sous le titre dans Google. Environ 155 caractères.
+
+      # ---------------------------------------------------------------
+      - name: entreprise
+        label: Coordonnées
+        description: Repris automatiquement partout sur la page (en-tête, contact, pied de page, bouton d'appel).
+        fields:
+          - name: nom
+            label: Nom de l'entreprise
+            type: string
+            required: true
+          - name: metiers
+            label: Métiers
+            type: string
+            description: Affiché en petit sous le nom, dans l'en-tête.
+          - name: artisan
+            label: Nom de l'artisan
+            type: string
+            required: true
+          - name: telephone
+            label: Téléphone affiché
+            type: string
+            required: true
+            description: Tel qu'il doit apparaître à l'écran, par exemple 07 66 70 44 09.
+          - name: telephone_lien
+            label: Téléphone pour l'appel
+            type: string
+            required: true
+            description: "Format international sans espace, pour que le bouton d'appel fonctionne. Exemple : +33766704409"
+            pattern: '^\+[0-9]{6,15}$'
+          - name: whatsapp_lien
+            label: Numéro WhatsApp
+            type: string
+            description: "Sans le + ni espaces. Exemple : 33766704409"
+            pattern: '^[0-9]{6,15}$'
+          - name: email
+            label: Adresse e-mail
+            type: string
+            required: true
+            description: Reçoit aussi les demandes envoyées par le formulaire.
+          - name: adresse_rue
+            label: Rue
+            type: string
+            required: true
+          - name: adresse_code_postal
+            label: Code postal
+            type: string
+            required: true
+          - name: adresse_ville
+            label: Ville
+            type: string
+            required: true
+          - name: adresse_departement
+            label: Département
+            type: string
+          - name: adresse_courte
+            label: Adresse abrégée
+            type: string
+            description: Version courte affichée en bas de la photo d'accueil.
+          - name: zone_desservie
+            label: Zone desservie
+            type: string
+            description: Utilisé par Google pour situer l'activité. N'apparaît pas à l'écran.
+
+      # ---------------------------------------------------------------
+      - name: navigation
+        label: Menu
+        description: Libellés des liens du menu, en haut de page.
+        fields:
+          - name: accueil
+            label: Accueil
+            type: string
+          - name: artisan
+            label: L'artisan
+            type: string
+          - name: services
+            label: Services
+            type: string
+          - name: methode
+            label: Méthode
+            type: string
+          - name: zone
+            label: Zone
+            type: string
+          - name: contact
+            label: Bouton Contact
+            type: string
+          - name: devis
+            label: Bouton devis (menu mobile)
+            type: string
+
+      # ---------------------------------------------------------------
+      - name: hero
+        label: Écran d'accueil
+        description: La grande image et le titre visibles à l'ouverture du site.
+        fields:
+          - name: surtitre
+            label: Petit texte orange
+            type: string
+          - name: titre_ligne1
+            label: Titre — 1re ligne
+            type: string
+            required: true
+          - name: titre_ligne2
+            label: Titre — 2e ligne
+            type: string
+          - name: titre_accent
+            label: Titre — fin en orange
+            type: string
+          - name: texte
+            label: Paragraphe
+            type: text
+            description: "Précédé automatiquement de : Chez [nom de l'entreprise],"
+          - name: bouton
+            label: Texte du bouton
+            type: string
+          - name: photo_principale
+            label: Photo principale
+            description: La première photo du diaporama, celle qui s'affiche à l'ouverture.
+            fields:
+              - name: image
+                label: Photo
+                type: image
+                required: true
+              - name: description
+                label: Description de la photo
+                type: string
+                description: Lue par les lecteurs d'écran et affichée si la photo ne charge pas.
+              - name: miroir
+                label: Inverser la photo
+                type: select
+                description: Inverse la photo de gauche à droite, pour placer le sujet du côté opposé au texte.
+                options:
+                  values:
+                    - { value: '', label: Non }
+                    - { value: flip, label: Oui }
+          - name: photos_suivantes
+            label: Photos suivantes du diaporama
+            description: Elles défilent toutes les 6 secondes. Laisser vide pour n'afficher qu'une seule photo fixe.
+            list: true
+            fields:
+              - name: image
+                label: Photo
+                type: image
+                required: true
+              - name: description
+                label: Description de la photo
+                type: string
+
+      # ---------------------------------------------------------------
+      - name: artisan
+        label: Section « L'artisan »
+        fields:
+          - name: surtitre
+            label: Petit titre
+            type: string
+          - name: titre_ligne1
+            label: Titre — 1re ligne
+            type: string
+          - name: titre_ligne2
+            label: Titre — 2e ligne
+            type: string
+          - name: intro
+            label: Paragraphe d'introduction
+            type: text
+          - name: reperes
+            label: Bandeau de repères
+            description: Les quatre encadrés sur fond bleu. Ne rien y mettre d'invérifiable (chiffres, notes, certifications non confirmées).
+            list: true
+            fields:
+              - name: titre
+                label: Titre
+                type: string
+                required: true
+              - name: detail
+                label: Précision
+                type: string
+          - name: photo
+            label: Photo
+            type: image
+          - name: photo_description
+            label: Description de la photo
+            type: string
+          - name: badge
+            label: Pastille orange sur la photo
+            type: string
+          - name: blocs
+            label: Blocs dépliants
+            description: Le premier est ouvert par défaut.
+            list: true
+            fields:
+              - name: titre
+                label: Titre du bloc
+                type: string
+                required: true
+              - name: texte
+                label: Texte
+                type: text
+          - name: bouton
+            label: Texte du bouton
+            type: string
+
+      # ---------------------------------------------------------------
+      - name: services
+        label: Section « Services »
+        fields:
+          - name: surtitre
+            label: Petit titre
+            type: string
+          - name: titre_ligne1
+            label: Titre — 1re ligne
+            type: string
+          - name: titre_ligne2
+            label: Titre — 2e ligne
+            type: string
+          - name: intro
+            label: Paragraphe d'introduction
+            type: text
+          - name: bouton
+            label: Texte du bouton des cartes
+            type: string
+            description: Le même pour toutes les prestations.
+          - name: liste
+            label: Prestations
+            description: Affichées sur deux colonnes.
+            list: true
+            fields:
+              - name: numero
+                label: Numéro
+                type: string
+                description: "Exemple : [01]"
+              - name: titre
+                label: Titre
+                type: string
+                required: true
+              - name: texte
+                label: Description
+                type: text
+              - name: points
+                label: Points détaillés
+                type: string
+                list: true
+              - name: image
+                label: Photo
+                type: image
+              - name: image_description
+                label: Description de la photo
+                type: string
+          - name: large
+            label: Prestation mise en avant
+            description: La carte large en bas de la section, photo à gauche et texte à droite.
+            fields:
+              - name: numero
+                label: Numéro
+                type: string
+              - name: titre
+                label: Titre
+                type: string
+                required: true
+              - name: texte
+                label: Description
+                type: text
+              - name: points
+                label: Points détaillés
+                type: string
+                list: true
+              - name: image
+                label: Photo
+                type: image
+              - name: image_description
+                label: Description de la photo
+                type: string
+
+      # ---------------------------------------------------------------
+      - name: methode
+        label: Section « Méthode »
+        fields:
+          - name: surtitre
+            label: Petit titre
+            type: string
+          - name: titre_ligne1
+            label: Titre — 1re ligne
+            type: string
+          - name: titre_ligne2
+            label: Titre — 2e ligne
+            type: string
+          - name: intro
+            label: Paragraphe d'introduction
+            type: text
+          - name: etapes
+            label: Étapes
+            list: true
+            fields:
+              - name: numero
+                label: Numéro
+                type: string
+              - name: titre
+                label: Titre
+                type: string
+                required: true
+              - name: texte
+                label: Texte
+                type: text
+
+      # ---------------------------------------------------------------
+      - name: galerie
+        label: Galerie photos
+        description: La première photo occupe deux rangées, la quatrième deux colonnes. Prévoir quatre photos pour garder cette mise en page.
+        list: true
+        fields:
+          - name: image
+            label: Photo
+            type: image
+            required: true
+          - name: description
+            label: Description de la photo
+            type: string
+
+      # ---------------------------------------------------------------
+      - name: zone
+        label: Section « Zone d'intervention »
+        fields:
+          - name: surtitre
+            label: Petit titre
+            type: string
+          - name: titre
+            label: Titre
+            type: string
+          - name: texte
+            label: Paragraphe
+            type: text
+          - name: communes
+            label: Communes
+            description: La première est mise en avant en orange. La carte, elle, suit l'adresse saisie dans Coordonnées.
+            type: string
+            list: true
+
+      # ---------------------------------------------------------------
+      - name: contact
+        label: Section « Contact »
+        fields:
+          - name: surtitre
+            label: Petit titre
+            type: string
+          - name: titre
+            label: Titre
+            type: string
+          - name: facebook
+            label: Lien Facebook
+            type: string
+            description: Adresse complète de la page. Laisser # tant qu'il n'y en a pas.
+          - name: instagram
+            label: Lien Instagram
+            type: string
+            description: Adresse complète du compte. Laisser # tant qu'il n'y en a pas.
+          - name: formulaire
+            label: Formulaire de devis
+            fields:
+              - name: titre
+                label: Titre du formulaire
+                type: string
+              - name: label_nom
+                label: Libellé « Nom »
+                type: string
+              - name: label_telephone
+                label: Libellé « Téléphone »
+                type: string
+              - name: label_commune
+                label: Libellé « Commune »
+                type: string
+              - name: label_besoin
+                label: Libellé « Besoin »
+                type: string
+              - name: label_message
+                label: Libellé « Message »
+                type: string
+              - name: exemple_message
+                label: Texte d'exemple dans le message
+                type: string
+              - name: besoins
+                label: Choix proposés
+                type: string
+                list: true
+              - name: bouton
+                label: Texte du bouton
+                type: string
+              - name: note
+                label: Note sous le bouton
+                type: text
+
+      # ---------------------------------------------------------------
+      - name: pied
+        label: Pied de page
+        fields:
+          - name: mot
+            label: Grand mot en contour
+            type: string
+          - name: haut_de_page
+            label: Bouton « Haut de page »
+            type: string
+          - name: mentions
+            label: Lien mentions légales
+            type: string
+          - name: credit_photos
+            label: Crédit photos
+            type: string
+            description: À mettre à jour si les photos Unsplash sont remplacées.

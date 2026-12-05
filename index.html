@@ -1,4 +1,10 @@
 <!DOCTYPE html>
+<!--
+  FICHIER GÉNÉRÉ — NE PAS MODIFIER À LA MAIN.
+  Les textes et photos se changent dans le CMS, ou dans content/site.json.
+  La mise en page se change dans src/template.html.
+  Régénérer avec : node build.js
+-->
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
@@ -260,8 +266,10 @@
   .g{overflow:hidden;position:relative;border-radius:var(--r-md);min-width:0;background:var(--paper-2)}
   .g img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
   .g:hover img{transform:scale(1.06)}
-  .g1{grid-row:span 2}
-  .g4{grid-column:span 2}
+  /* Mise en page de la galerie par position : les vignettes sont generees
+     en boucle depuis le CMS, elles n'ont donc plus de classe individuelle. */
+  .g:nth-child(1){grid-row:span 2}
+  .g:nth-child(4){grid-column:span 2}
 
   /* ---------- Zone ---------- */
   .zone{background:var(--paper)}
@@ -341,8 +349,8 @@
     .svc-card.wide{flex-direction:column}
     .svc-card.wide .svc-media{flex:none;aspect-ratio:16/10}
     .gallery{grid-template-columns:1fr 1fr;grid-auto-rows:170px}
-    .g1{grid-row:span 1;grid-column:span 2}
-    .g4{grid-column:span 2}
+    .g:nth-child(1){grid-row:span 1;grid-column:span 2}
+    .g:nth-child(4){grid-column:span 2}
     .hero{align-items:flex-end;padding-block:112px 96px}
     .hero::before{background:linear-gradient(0deg, rgba(14,31,61,.97) 0%, rgba(14,31,61,.76) 48%, rgba(14,31,61,.28) 100%)}
     .slide img{object-position:30% center}
@@ -380,7 +388,7 @@
     </a>
     <nav class="dnav" aria-label="Navigation principale">
       <a href="#top" class="active">Accueil</a>
-      <a href="#artisan">L'artisan</a>
+      <a href="#artisan">L&#39;artisan</a>
       <a href="#services">Services</a>
       <a href="#methode">Méthode</a>
       <a href="#zone">Zone</a>
@@ -391,7 +399,7 @@
 </header>
 <nav class="mnav" id="mnav">
   <a href="#top">Accueil</a>
-  <a href="#artisan">L'artisan</a>
+  <a href="#artisan">L&#39;artisan</a>
   <a href="#services">Services</a>
   <a href="#methode">Méthode</a>
   <a href="#zone">Zone</a>
@@ -402,16 +410,16 @@
 
 <!-- ============ HERO PLEIN ÉCRAN ============ -->
 <section class="hero" aria-label="Accueil">
-  <!-- Photo 1 fournie par le client, retournée en miroir. Photos 2-4 : Unsplash. -->
-  <div class="slide on flip"><img src="img/hero-electricien.jpg" alt="Électricien au casque orange câblant un tableau électrique" fetchpriority="high"></div>
-  <div class="slide"><img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=2400&q=80" alt="Électricien casqué intervenant sur un tableau électrique" loading="lazy"></div>
-  <div class="slide"><img src="https://images.unsplash.com/photo-1758101755915-462eddc23f57?auto=format&fit=crop&w=2400&q=80" alt="Test d'un tableau électrique au multimètre" loading="lazy"></div>
-  <div class="slide"><img src="https://images.unsplash.com/photo-1621905252507-b35492cc74b4?auto=format&fit=crop&w=2400&q=80" alt="Électricien en tenue de chantier devant un coffret" loading="lazy"></div>
+  <div class="slide flip"><img src="/img/hero-electricien.jpg" alt="Électricien au casque orange câblant un tableau électrique" fetchpriority="high"></div>
+  <div class="slide"><img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&amp;fit=crop&amp;w=2400&amp;q=80" alt="Électricien casqué intervenant sur un tableau électrique" loading="lazy"></div>
+  <div class="slide"><img src="https://images.unsplash.com/photo-1758101755915-462eddc23f57?auto=format&amp;fit=crop&amp;w=2400&amp;q=80" alt="Test d&#39;un tableau électrique au multimètre" loading="lazy"></div>
+  <div class="slide"><img src="https://images.unsplash.com/photo-1621905252507-b35492cc74b4?auto=format&amp;fit=crop&amp;w=2400&amp;q=80" alt="Électricien en tenue de chantier devant un coffret" loading="lazy"></div>
+  
 
   <div class="wrap hero-content">
     <span class="hero-kicker fade-up"><svg viewBox="0 0 14 18" fill="currentColor"><path d="M8 0 0 10h5l-2 8 9-11H7l1-7z"/></svg>Électricien à Magné · Deux-Sèvres</span>
     <h1 class="fade-up d1"><span>Votre installation,</span><span>entre de <em>bonnes mains.</em></span></h1>
-    <p class="hero-sub fade-up d2">Chez <strong>Elec Home S.R.</strong>, je m'occupe de l'installation, du dépannage et de la rénovation électrique de votre maison, puis des finitions en peinture. Un seul artisan, de la première visite au chantier terminé.</p>
+    <p class="hero-sub fade-up d2">Chez <strong>Elec Home S.R.</strong>, je m&#39;occupe de l&#39;installation, du dépannage et de la rénovation électrique de votre maison, puis des finitions en peinture. Un seul artisan, de la première visite au chantier terminé.</p>
     <div class="hero-ctas fade-up d3">
       <a href="#contact" class="pill pill-orange">Demander un devis</a>
       <a href="tel:+33766704409" class="pill pill-line">
@@ -422,7 +430,7 @@
 
   <div class="hero-meta fade-up d4"><span><b>Rudzik Safarian</b></span><span>378 av. du Marais Poitevin, 79460 Magné</span></div>
   <div class="dots" role="tablist" aria-label="Choisir la photo">
-    <button class="on" aria-label="Photo 1"></button><button aria-label="Photo 2"></button><button aria-label="Photo 3"></button><button aria-label="Photo 4"></button>
+    <button aria-label="Électricien au casque orange câblant un tableau électrique"></button><button aria-label="Électricien casqué intervenant sur un tableau électrique"></button><button aria-label="Test d&#39;un tableau électrique au multimètre"></button><button aria-label="Électricien en tenue de chantier devant un coffret"></button>
   </div>
 </section>
 
@@ -431,10 +439,10 @@
   <div class="wrap">
     <div class="about-top reveal">
       <div>
-        <span class="eyebrow">L'artisan</span>
+        <span class="eyebrow">L&#39;artisan</span>
         <h2>Un nom, un numéro,<br>un interlocuteur.</h2>
       </div>
-      <p>Elec Home S.R., c'est Rudzik Safarian. Quand vous appelez, c'est lui qui répond, lui qui vient voir, lui qui fait le travail.</p>
+      <p>Elec Home S.R., c&#39;est Rudzik Safarian. Quand vous appelez, c&#39;est lui qui répond, lui qui vient voir, lui qui fait le travail.</p>
     </div>
 
     <!-- Repères factuels — pas de chiffres ni de notes inventés -->
@@ -443,11 +451,12 @@
       <div class="mark"><b>Magné (79)</b><span>Niort et communes voisines</span></div>
       <div class="mark"><b>Devis détaillé</b><span>Ligne par ligne, avant de commencer</span></div>
       <div class="mark"><b>Chantier rendu net</b><span>Travaux testés et expliqués</span></div>
+      
     </div>
 
     <div class="about-grid">
       <div class="about-photo reveal">
-        <img src="https://images.unsplash.com/photo-1758101755915-462eddc23f57?auto=format&fit=crop&w=1600&q=80" alt="Électricien testant un tableau électrique au multimètre" loading="lazy">
+        <img src="https://images.unsplash.com/photo-1758101755915-462eddc23f57?auto=format&amp;fit=crop&amp;w=1600&amp;q=80" alt="Électricien testant un tableau électrique au multimètre" loading="lazy">
         <span class="photo-badge">
           <svg viewBox="0 0 14 18" fill="currentColor"><path d="M8 0 0 10h5l-2 8 9-11H7l1-7z"/></svg>
           Basé à Magné (79)
@@ -455,24 +464,25 @@
       </div>
 
       <div class="acc reveal">
-        <div class="acc-item open">
-          <button class="acc-btn" aria-expanded="true">Ma façon de travailler
+        <div class="acc-item">
+          <button class="acc-btn" aria-expanded="false">Ma façon de travailler
             <span class="acc-sign"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg></span>
           </button>
-          <div class="acc-panel"><div class="acc-inner"><p>Je viens voir sur place avant de chiffrer quoi que ce soit. Vous recevez un devis détaillé, et rien ne démarre tant que vous ne l'avez pas validé. Sur le chantier, je travaille proprement : protections, aspirateur, et la pièce est rendue en état.</p></div></div>
+          <div class="acc-panel"><div class="acc-inner"><p>Je viens voir sur place avant de chiffrer quoi que ce soit. Vous recevez un devis détaillé, et rien ne démarre tant que vous ne l&#39;avez pas validé. Sur le chantier, je travaille proprement : protections, aspirateur, et la pièce est rendue en état.</p></div></div>
         </div>
         <div class="acc-item">
           <button class="acc-btn" aria-expanded="false">Deux métiers, un seul artisan
             <span class="acc-sign"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg></span>
           </button>
-          <div class="acc-panel"><div class="acc-inner"><p>Électricité et peinture réunies : pas besoin de coordonner plusieurs corps de métier pour une pièce à refaire. Je passe les câbles, je rebouche, je peins. Vous n'avez qu'un seul numéro à appeler et qu'une seule personne à qui parler.</p></div></div>
+          <div class="acc-panel"><div class="acc-inner"><p>Électricité et peinture réunies : pas besoin de coordonner plusieurs corps de métier pour une pièce à refaire. Je passe les câbles, je rebouche, je peins. Vous n&#39;avez qu&#39;un seul numéro à appeler et qu&#39;une seule personne à qui parler.</p></div></div>
         </div>
         <div class="acc-item">
           <button class="acc-btn" aria-expanded="false">Du premier appel au chantier fini
             <span class="acc-sign"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg></span>
           </button>
-          <div class="acc-panel"><div class="acc-inner"><p>Pas d'intermédiaire, pas de sous-traitance surprise. Celui qui répond au téléphone est celui qui vient, celui qui fait le devis et celui qui tient le tournevis. Quand j'ai fini, je vous explique ce qui a été fait et je teste l'installation devant vous.</p></div></div>
+          <div class="acc-panel"><div class="acc-inner"><p>Pas d&#39;intermédiaire, pas de sous-traitance surprise. Celui qui répond au téléphone est celui qui vient, celui qui fait le devis et celui qui tient le tournevis. Quand j&#39;ai fini, je vous explique ce qui a été fait et je teste l&#39;installation devant vous.</p></div></div>
         </div>
+        
         <a href="#contact" class="pill pill-navy" style="margin-top:10px">Parler de votre projet
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </a>
@@ -487,14 +497,14 @@
     <div class="sec-head reveal">
       <div>
         <span class="eyebrow">Ce que je fais</span>
-        <h2>Mes prestations<br>d'électricien.</h2>
+        <h2>Mes prestations<br>d&#39;électricien.</h2>
       </div>
-      <p>De la prise qui ne répond plus à la rénovation complète d'une maison : chaque intervention est faite proprement, expliquée clairement et laissée nette.</p>
+      <p>De la prise qui ne répond plus à la rénovation complète d&#39;une maison : chaque intervention est faite proprement, expliquée clairement et laissée nette.</p>
     </div>
 
     <div class="svc-grid">
       <article class="svc-card reveal">
-        <div class="svc-media"><img src="https://images.unsplash.com/photo-1682345262055-8f95f3c513ea?auto=format&fit=crop&w=1000&q=80" alt="Préparation de fils électriques" loading="lazy"></div>
+        <div class="svc-media"><img src="https://images.unsplash.com/photo-1682345262055-8f95f3c513ea?auto=format&amp;fit=crop&amp;w=1000&amp;q=80" alt="Préparation de fils électriques" loading="lazy"></div>
         <div class="svc-body">
           <div class="svc-top"><span class="svc-no">[01]</span><h3>Installation</h3></div>
           <p>Construction neuve, extension ou nouvelle pièce : une installation pensée pour votre usage réel, pas pour le minimum réglementaire.</p>
@@ -502,13 +512,14 @@
             <li>Câblage complet, prises et points lumineux</li>
             <li>Pose et raccordement du tableau</li>
             <li>Éclairage intérieur et extérieur</li>
+            
           </ul>
           <a href="#contact" class="pill pill-navy">Demander un devis</a>
         </div>
       </article>
 
       <article class="svc-card reveal">
-        <div class="svc-media"><img src="https://images.unsplash.com/photo-1758101755915-462eddc23f57?auto=format&fit=crop&w=1000&q=80" alt="Test d'un tableau électrique au multimètre" loading="lazy"></div>
+        <div class="svc-media"><img src="https://images.unsplash.com/photo-1758101755915-462eddc23f57?auto=format&amp;fit=crop&amp;w=1000&amp;q=80" alt="Test d&#39;un tableau électrique au multimètre" loading="lazy"></div>
         <div class="svc-body">
           <div class="svc-top"><span class="svc-no">[02]</span><h3>Dépannage</h3></div>
           <p>Disjoncteur qui saute, panne de courant, prise hors service : je cherche la cause avant de remplacer quoi que ce soit.</p>
@@ -516,27 +527,29 @@
             <li>Recherche de panne et diagnostic</li>
             <li>Prises, interrupteurs, circuits défectueux</li>
             <li>Réparation expliquée et testée</li>
+            
           </ul>
           <a href="#contact" class="pill pill-navy">Demander un devis</a>
         </div>
       </article>
 
       <article class="svc-card reveal">
-        <div class="svc-media"><img src="https://images.unsplash.com/photo-1660330589693-99889d60181e?auto=format&fit=crop&w=1000&q=80" alt="Intervention au tournevis sur un tableau électrique" loading="lazy"></div>
+        <div class="svc-media"><img src="https://images.unsplash.com/photo-1660330589693-99889d60181e?auto=format&amp;fit=crop&amp;w=1000&amp;q=80" alt="Intervention au tournevis sur un tableau électrique" loading="lazy"></div>
         <div class="svc-body">
           <div class="svc-top"><span class="svc-no">[03]</span><h3>Rénovation</h3></div>
-          <p>Remise à neuf d'une installation ancienne, pièce par pièce ou maison entière, en limitant les saignées et la poussière.</p>
+          <p>Remise à neuf d&#39;une installation ancienne, pièce par pièce ou maison entière, en limitant les saignées et la poussière.</p>
           <ul class="svc-points">
             <li>Remplacement de câblage vétuste</li>
             <li>Travaux par étapes, pièce par pièce</li>
             <li>Reprise des murs après passage</li>
+            
           </ul>
           <a href="#contact" class="pill pill-navy">Demander un devis</a>
         </div>
       </article>
 
       <article class="svc-card reveal">
-        <div class="svc-media"><img src="https://images.unsplash.com/photo-1544724569-5f546fd6f2b5?auto=format&fit=crop&w=1000&q=80" alt="Tableau électrique ouvert en cours de câblage" loading="lazy"></div>
+        <div class="svc-media"><img src="https://images.unsplash.com/photo-1544724569-5f546fd6f2b5?auto=format&amp;fit=crop&amp;w=1000&amp;q=80" alt="Tableau électrique ouvert en cours de câblage" loading="lazy"></div>
         <div class="svc-body">
           <div class="svc-top"><span class="svc-no">[04]</span><h3>Tableaux &amp; sécurité</h3></div>
           <p>Remplacement de tableau, différentiels, mise à la terre : une installation plus sûre pour votre famille.</p>
@@ -544,13 +557,15 @@
             <li>Remplacement de tableau complet</li>
             <li>Différentiels et protections</li>
             <li>Mise à la terre et vérifications</li>
+            
           </ul>
           <a href="#contact" class="pill pill-navy">Demander un devis</a>
         </div>
       </article>
 
+      
       <article class="svc-card wide reveal">
-        <div class="svc-media"><img src="https://images.unsplash.com/photo-1693985120993-e9b203ce7631?auto=format&fit=crop&w=1400&q=80" alt="Peinture d'un mur au rouleau" loading="lazy"></div>
+        <div class="svc-media"><img src="https://images.unsplash.com/photo-1693985120993-e9b203ce7631?auto=format&amp;fit=crop&amp;w=1400&amp;q=80" alt="Peinture d&#39;un mur au rouleau" loading="lazy"></div>
         <div class="svc-body">
           <div class="svc-top"><span class="svc-no">[05]</span><h3>Peinture &amp; finitions</h3></div>
           <p>Après les travaux électriques, je reprends les murs et les plafonds. Un seul intervenant, un chantier rendu vraiment fini — pas un trou à reboucher derrière moi.</p>
@@ -558,6 +573,7 @@
             <li>Rebouchage et reprise après saignées</li>
             <li>Peinture murs et plafonds</li>
             <li>Protection du mobilier et nettoyage</li>
+            
           </ul>
           <a href="#contact" class="pill pill-navy">Demander un devis</a>
         </div>
@@ -581,25 +597,27 @@
       <div class="step reveal"><div class="step-n">[02]</div><h3>Visite</h3><p>Je viens constater sur place et je vous explique ce que je vois.</p></div>
       <div class="step reveal"><div class="step-n">[03]</div><h3>Devis clair</h3><p>Un devis détaillé, ligne par ligne, avant tout démarrage.</p></div>
       <div class="step reveal"><div class="step-n">[04]</div><h3>Chantier propre</h3><p>Travaux réalisés, testés, expliqués. Le chantier est laissé net.</p></div>
+      
     </div>
   </div>
 </section>
 
 <!-- ============ GALERIE ============ -->
 <div class="gallery" aria-label="Photos d'illustration" style="padding-block:clamp(60px,8vw,110px)">
-  <div class="g g1"><img src="https://images.unsplash.com/photo-1660330589693-99889d60181e?auto=format&fit=crop&w=1400&q=80" alt="Intervention au tournevis sur un tableau électrique" loading="lazy"></div>
-  <div class="g g2"><img src="https://images.unsplash.com/photo-1635335874521-7987db781153?auto=format&fit=crop&w=800&q=80" alt="Câbles raccordés dans un boîtier" loading="lazy"></div>
-  <div class="g g3"><img src="https://images.unsplash.com/photo-1682345262055-8f95f3c513ea?auto=format&fit=crop&w=800&q=80" alt="Préparation de fils électriques" loading="lazy"></div>
-  <div class="g g4"><img src="https://images.unsplash.com/photo-1693985120993-e9b203ce7631?auto=format&fit=crop&w=1400&q=80" alt="Peinture d'un mur au rouleau" loading="lazy"></div>
+  <div class="g"><img src="https://images.unsplash.com/photo-1660330589693-99889d60181e?auto=format&amp;fit=crop&amp;w=1400&amp;q=80" alt="Intervention au tournevis sur un tableau électrique" loading="lazy"></div>
+  <div class="g"><img src="https://images.unsplash.com/photo-1635335874521-7987db781153?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Câbles raccordés dans un boîtier" loading="lazy"></div>
+  <div class="g"><img src="https://images.unsplash.com/photo-1682345262055-8f95f3c513ea?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Préparation de fils électriques" loading="lazy"></div>
+  <div class="g"><img src="https://images.unsplash.com/photo-1693985120993-e9b203ce7631?auto=format&amp;fit=crop&amp;w=1400&amp;q=80" alt="Peinture d&#39;un mur au rouleau" loading="lazy"></div>
+  
 </div>
 
 <!-- ============ ZONE ============ -->
 <section class="zone sec" id="zone" style="padding-top:0">
   <div class="wrap zone-grid">
     <div class="reveal">
-      <span class="eyebrow">Zone d'intervention</span>
+      <span class="eyebrow">Zone d&#39;intervention</span>
       <h2>Niort &amp; le Marais.</h2>
-      <p class="zone-lead">Basé à Magné, j'interviens à Niort et dans les communes voisines. Vous êtes un peu plus loin ? Appelez, on en parle.</p>
+      <p class="zone-lead">Basé à Magné, j&#39;interviens à Niort et dans les communes voisines. Vous êtes un peu plus loin ? Appelez, on en parle.</p>
       <ul class="towns">
         <li>Magné</li><li>Niort</li><li>Coulon</li><li>Bessines</li><li>Sansais</li><li>Saint-Liguaire</li><li>Aiffres</li><li>Chauray</li><li>Le Vanneau-Irleau</li>
       </ul>
@@ -626,7 +644,6 @@
         <a href="https://wa.me/33766704409" aria-label="WhatsApp" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.3z"/></svg>
         </a>
-        <!-- TODO : remplacer # par les vraies URL Facebook / Instagram -->
         <a href="#" aria-label="Facebook">
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8V6.3c0-.8.2-1.3 1.4-1.3H17V2h-2.6C11.3 2 10 3.6 10 6.1V8H8v3h2v11h4V11h2.7l.3-3H14z"/></svg>
         </a>
@@ -687,11 +704,14 @@
   const onScroll = () => topbar.classList.toggle('scrolled', window.scrollY > 40);
   window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
 
-  // Diaporama du hero
+  // Diaporama du hero — la première photo et le premier bloc de l'accordéon
+  // sont activés ici, et non dans le gabarit, pour que le nombre de photos et
+  // de blocs reste libre côté CMS.
   const slides=[...document.querySelectorAll('.slide')], dots=[...document.querySelectorAll('.dots button')];
   let cur=0, timer;
+  if (slides.length) { slides[0].classList.add('on'); dots[0].classList.add('on'); }
   const go=i=>{slides[cur].classList.remove('on');dots[cur].classList.remove('on');cur=i;slides[cur].classList.add('on');dots[cur].classList.add('on')};
-  const play=()=>{clearInterval(timer);if(!matchMedia('(prefers-reduced-motion:reduce)').matches)timer=setInterval(()=>go((cur+1)%slides.length),6000)};
+  const play=()=>{clearInterval(timer);if(slides.length>1&&!matchMedia('(prefers-reduced-motion:reduce)').matches)timer=setInterval(()=>go((cur+1)%slides.length),6000)};
   dots.forEach((d,i)=>d.addEventListener('click',()=>{go(i);play()}));
   play();
 
@@ -706,7 +726,12 @@
     mnav.classList.remove('open'); burger.classList.remove('open'); burger.setAttribute('aria-expanded', false);
   }));
 
-  // Accordéon « L'artisan » — un seul panneau ouvert à la fois
+  // Accordéon « L'artisan » — un seul panneau ouvert à la fois, le premier à l'ouverture
+  const accItems = [...document.querySelectorAll('.acc-item')];
+  if (accItems.length) {
+    accItems[0].classList.add('open');
+    accItems[0].querySelector('.acc-btn').setAttribute('aria-expanded', 'true');
+  }
   document.querySelectorAll('.acc-btn').forEach(btn => {
     btn.addEventListener('click', () => {
       const item = btn.closest('.acc-item');
